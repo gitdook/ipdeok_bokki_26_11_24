@@ -1,0 +1,1160 @@
+
+
+/* ========================================
+   1. GLOBAL VARIABLES
+======================================== */
+
+:root {
+
+    /* ====================
+       LAYOUT
+    ==================== */
+
+    --max-width: 393px;
+    --side-padding: 20px;
+    --section-padding: 60px;
+
+
+    /* ====================
+       BRAND COLORS
+    ==================== */
+
+    --primary-color: #A62626;       /* # 입력 : 메인 브랜드 컬러 */
+
+    --secondary-color: #D62828;     /* # 입력 : 보조 브랜드 컬러 */
+
+    --accent-color: #F4B400;        /* # 입력 : 강조 컬러 */
+
+
+    /* ====================
+       BACKGROUND COLORS
+    ==================== */
+
+    --body-bg: #eeeeee;             /* # 입력 : 앱 외부 배경 */
+
+    --section-bg: #ffffff;          /* # 입력 : 기본 배경 */
+
+    --recommend-bg: #FFF1D6;        /* # 입력 : 추천 메뉴 배경 */
+
+    --placeholder-color: #A62626;   /* 이미지 임시 배경 */
+
+    --image-placeholder: #555555;   /* 이미지 임시 배경 */
+
+
+    /* ====================
+       ORDER BUTTON COLORS
+    ==================== */
+
+    --delivery-bg: #D62828;         /* # 입력 : 배달 주문 버튼 배경 */
+
+    --delivery-text-color: #ffffff; /* # 입력 : 배달 주문 글자 및 아이콘 */
+
+    --order-sub-bg: #F4B400;        /* # 입력 : 전화, 쿠폰 버튼 배경 */
+
+    --order-text-color: #000000;    /* # 입력 : 전화, 쿠폰 글자 및 아이콘 */
+
+
+    /* ====================
+       TEXT COLORS
+    ==================== */
+
+    --text-color: #000000;          /* 기본 텍스트 */
+
+    --white-color: #ffffff;         /* 흰색 텍스트 */
+
+    --inactive-color: #999999;      /* # 입력 : 비활성화 텍스트 */
+
+    --description-color: #838383;   /* 설명 텍스트 */
+
+    --subtext-color: #555555;       /* 보조 텍스트 */
+
+
+    /* ====================
+       BORDER COLORS
+    ==================== */
+
+    --border-color: #dddddd;        /* # 입력 : 구분선 */
+
+
+    /* ====================
+       FONT
+    ==================== */
+
+    --font-family: 'Noto Sans KR', sans-serif;
+
+    --font-light: 300;
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+
+    --section-title-size: 30px;
+
+}
+
+
+
+/* ========================================
+   2. RESET
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: 14px;
+    font-weight: var(--font-regular);
+    color: var(--text-color);
+    background-color: var(--body-bg);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+
+    border: none;
+    background: none;
+
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+    margin: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   3. COMMON
+======================================== */
+
+.wrap {
+    width: 100%;
+    max-width: var(--max-width);
+    min-height: 100vh;
+
+    margin: 0 auto;
+
+    background-color: var(--section-bg);
+
+    overflow: hidden;
+}
+
+.section_title {
+    width: 100%;
+
+    font-size: var(--section-title-size);
+    font-weight: var(--font-medium);
+    line-height: 1.4;
+
+    color: var(--text-color);
+
+    text-align: center;
+}
+
+.section_desc {
+    margin-top: 12px;
+
+    font-size: 14px;
+    font-weight: var(--font-medium);
+
+    color: var(--description-color);
+
+    text-align: center;
+}
+
+
+/* ========================================
+   4. HEADER
+======================================== */
+
+.header {
+    position: relative;
+
+    width: 100%;
+    height: 60px;
+
+    background-color: var(--section-bg);
+
+    z-index: 10;
+}
+
+.header_inner {
+    width: 100%;
+    height: 100%;
+
+    padding: 0 var(--side-padding);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* Logo */
+
+.logo {
+    width: 110px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--secondary-color);
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+
+    font-size: 14px;
+    font-weight: var(--font-medium);
+}
+
+.logo:has(span[hidden]) {
+    background-color: transparent;
+}
+
+
+/* Hamburger Menu */
+
+.menu_btn {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.menu_btn svg {
+    width: 24px;
+    height: 24px;
+
+    stroke-width: 2;
+}
+
+
+/* ========================================
+   5. SIDE MENU
+======================================== */
+
+
+/* 메뉴 활성화 시 스크롤 제한 */
+
+body.menu_open {
+    overflow: hidden;
+}
+
+
+/* 사이드 메뉴 전체 영역 */
+
+.menu_layer {
+    position: fixed;
+
+    top: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 100%;
+    max-width: var(--max-width);
+
+    height: 100vh;
+    height: 100dvh;
+
+    overflow: hidden;
+
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: visibility 0s linear 0.3s;
+
+    z-index: 100;
+}
+
+.menu_layer.active {
+    visibility: visible;
+    pointer-events: auto;
+
+    transition-delay: 0s;
+}
+
+
+/* 메뉴 배경 오버레이 */
+
+.menu_overlay {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.5);
+
+    opacity: 0;
+
+    transition: opacity 0.3s ease;
+}
+
+.menu_layer.active .menu_overlay {
+    opacity: 1;
+}
+
+
+/* 사이드 메뉴 본체 */
+
+.side_menu {
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    width: calc(100% * 2 / 3);
+    height: 100%;
+
+    background-color: var(--section-bg);
+
+    transform: translateX(100%);
+
+    transition: transform 0.3s ease;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    z-index: 1;
+}
+
+
+/* 메뉴 열림 상태 */
+
+.menu_layer.active .side_menu {
+    transform: translateX(0);
+}
+
+
+/* 사이드 메뉴 상단 */
+
+.side_menu_header {
+    width: 100%;
+    height: 60px;
+
+    padding: 0 var(--side-padding);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+
+/* 메뉴 타이틀 */
+
+.side_menu_title {
+    font-size: 20px;
+    font-weight: var(--font-medium);
+
+    color: var(--text-color);
+}
+
+
+/* 메뉴 닫기 버튼 */
+
+.menu_close_btn {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.menu_close_btn svg {
+    width: 24px;
+    height: 24px;
+
+    stroke-width: 2;
+}
+
+
+/* 메뉴 리스트 */
+
+.side_menu_nav {
+    width: 100%;
+
+    padding: 20px var(--side-padding);
+}
+
+
+/* 메뉴 항목 */
+
+.side_menu_nav a {
+    width: 100%;
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    font-size: 16px;
+    font-weight: var(--font-medium);
+
+    color: var(--text-color);
+
+    border-bottom: 1px solid var(--border-color);
+
+    transition: color 0.2s ease;
+}
+
+.side_menu_nav a svg {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+
+    stroke-width: 2;
+}
+
+.side_menu_nav a:hover,
+.side_menu_nav a:active {
+    color: var(--primary-color);
+}
+
+
+/* ========================================
+   6. HERO
+======================================== */
+
+.hero {
+    width: 100%;
+    height: 500px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--placeholder-color);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero span {
+    font-size: 16px;
+    font-weight: var(--font-medium);
+
+    color: var(--white-color);
+}
+
+
+
+/* ========================================
+   7. SECTION 1 - 주문 버튼
+======================================== */
+
+.section_1 {
+    padding: 30px var(--side-padding);
+}
+
+.order_wrap {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+
+/* 공통 주문 버튼 */
+
+.main_order_btn {
+    width: 100%;
+    height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    font-size: 20px;
+    font-weight: var(--font-medium);
+
+    color: var(--order-text-color);
+    background-color: var(--order-sub-bg);
+
+    border-radius: 8px;
+}
+
+
+/* 배달 주문하기 */
+
+.delivery_btn {
+    grid-column: 1 / -1;
+
+    background-color: var(--delivery-bg);
+
+    color: var(--delivery-text-color);
+}
+
+
+/* 주문 버튼 아이콘 */
+
+.main_order_btn svg {
+    width: 24px;
+    height: 24px;
+
+    flex-shrink: 0;
+
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+
+/* 주문 버튼 텍스트 */
+
+.main_order_btn span {
+    white-space: nowrap;
+}
+
+
+/* 모바일 화면 대응 */
+
+@media screen and (max-width: 360px) {
+
+    .main_order_btn {
+        font-size: 16px;
+        gap: 6px;
+    }
+
+    .main_order_btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+}
+
+
+
+/* ========================================
+   8. COMMON HASHTAG
+======================================== */
+
+.hashtag_wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    margin-top: 30px;
+}
+
+.hashtag_btn {
+    min-width: 80px;
+    height: 35px;
+
+    padding: 0 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 12px;
+    font-weight: var(--font-medium);
+
+    white-space: nowrap;
+
+    color: var(--inactive-color);
+    background-color: transparent;
+
+    border: 1px solid var(--inactive-color);
+    border-radius: 20px;
+
+    transition:
+        background-color 0.2s,
+        color 0.2s,
+        border-color 0.2s;
+}
+
+.hashtag_btn.active {
+    color: var(--white-color);
+
+    background-color: var(--primary-color);
+
+    border-color: var(--primary-color);
+}
+
+
+/* ========================================
+   9. SECTION 2 - 추천 메뉴
+======================================== */
+
+.section_2 {
+    width: 100%;
+    height: 700px;
+
+    padding-top: 70px;
+
+    background-color: var(--recommend-bg);
+
+    overflow: hidden;
+}
+
+.section_2 .section_title {
+    padding: 0 var(--side-padding);
+}
+
+
+/* 추천 메뉴 레이아웃 */
+
+.recommend_wrap {
+    position: relative;
+
+    width: 100%;
+    height: 425px;
+
+    margin-top: 69px;
+}
+
+.recommend_slider {
+    position: relative;
+
+    width: 100%;
+    height: 380px;
+
+    touch-action: pan-y;
+}
+
+
+/* 추천 메뉴 카드 */
+
+.recommend_card {
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    width: 260px;
+    height: 300px;
+
+    border-radius: 16px;
+
+    background-color: var(--secondary-color);
+
+    box-shadow: 4px 5px 5px rgba(0, 0, 0, 0.15);
+}
+
+
+/* 이전 카드 */
+
+.prev_card {
+    transform: translateX(calc(-50% - 287px));
+}
+
+
+/* 다음 카드 */
+
+.next_card {
+    transform: translateX(calc(-50% + 287px));
+}
+
+
+/* 중앙 활성화 카드 */
+
+.active_card {
+    top: 33px;
+
+    transform: translateX(-50%);
+
+    background-color: var(--primary-color);
+
+    z-index: 2;
+}
+
+
+/* 카드 텍스트 */
+
+.card_content {
+    padding: 24px 12px 0;
+
+    color: var(--white-color);
+
+    text-align: center;
+}
+
+.best_rank {
+    font-size: 20px;
+    font-weight: var(--font-medium);
+    line-height: 29px;
+}
+
+.menu_title {
+    font-size: 20px;
+    font-weight: var(--font-medium);
+    line-height: 29px;
+}
+
+
+/* 주문하기 버튼 */
+
+.order_btn {
+    width: 120px;
+    height: 35px;
+
+    margin: 13px auto 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;
+    font-weight: var(--font-medium);
+
+    color: var(--white-color);
+
+    border: 1px solid var(--white-color);
+    border-radius: 18px;
+}
+
+
+/* 추천 메뉴 이미지 */
+
+.recommend_img {
+    position: absolute;
+
+    top: 165px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 170px;
+    height: 170px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--image-placeholder);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.recommend_img span {
+    font-size: 14px;
+
+    color: var(--white-color);
+}
+
+
+/* 슬라이드 이동 버튼 */
+
+.slider_btn {
+    position: absolute;
+
+    top: 161px;
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--text-color);
+
+    z-index: 3;
+}
+
+.slider_btn svg {
+    width: 20px;
+    height: 20px;
+
+    stroke-width: 2;
+}
+
+.slider_prev {
+    left: calc(50% - 164px);
+}
+
+.slider_next {
+    right: calc(50% - 164px);
+}
+
+
+/* 페이지네이션 */
+
+.pagination {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+}
+
+.pagination_dot {
+    width: 16px;
+    height: 16px;
+
+    background-color: var(--section-bg);
+
+    border: 1px solid #b5b5b5;
+    border-radius: 50%;
+}
+
+.pagination_dot.active {
+    width: 20px;
+    height: 20px;
+
+    background-color: var(--primary-color);
+
+    border-color: var(--primary-color);
+}
+
+
+/* ========================================
+   10. SECTION 3 - 메뉴
+======================================== */
+
+.section_3 {
+    padding:
+        var(--section-padding)
+        var(--side-padding);
+}
+
+
+/* 메뉴 그리드 */
+
+.menu_wrap {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 16px;
+    row-gap: 24px;
+
+    margin-top: 30px;
+}
+
+.menu_item {
+    display: block;
+
+    min-width: 0;
+}
+
+
+/* 메뉴 이미지 */
+
+.menu_img {
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--placeholder-color);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.menu_img span {
+    font-size: 14px;
+
+    color: var(--white-color);
+}
+
+
+/* 메뉴 타이틀 */
+
+.menu_item_title {
+    margin-top: 10px;
+
+    font-size: 14px;
+    font-weight: var(--font-medium);
+    line-height: 1.5;
+
+    color: var(--text-color);
+}
+
+
+/* 전체 메뉴 보기 버튼 */
+
+.more_btn {
+    width: 100%;
+    height: 48px;
+
+    margin-top: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    font-size: 14px;
+    font-weight: var(--font-medium);
+
+    border: 1px solid var(--inactive-color);
+    border-radius: 6px;
+}
+
+.more_btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+/* ========================================
+   11. SECTION 4 - 소식
+======================================== */
+
+.section_4 {
+    padding:
+        var(--section-padding)
+        var(--side-padding);
+}
+
+
+/* 소식 탭메뉴 */
+
+.news_tab_wrap {
+    width: 100%;
+
+    display: flex;
+
+    margin-top: 30px;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.news_tab {
+    flex: 1;
+
+    min-width: 0;
+    height: 44px;
+
+    font-size: 14px;
+    font-weight: var(--font-medium);
+
+    color: var(--subtext-color);
+
+    border-bottom: 2px solid transparent;
+}
+
+.news_tab.active {
+    font-weight: var(--font-bold);
+
+    color: var(--text-color);
+
+    border-bottom-color: var(--accent-color);
+}
+
+
+/* 소식 콘텐츠 */
+
+.news_wrap {
+    width: 100%;
+}
+
+.news_item {
+    padding: 20px 0;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.news_subtitle {
+    font-size: 14px;
+    font-weight: var(--font-medium);
+
+    color: var(--subtext-color);
+}
+
+.news_title {
+    margin-top: 6px;
+
+    font-size: 16px;
+    font-weight: var(--font-medium);
+
+    color: var(--text-color);
+}
+
+.news_date {
+    margin-top: 10px;
+
+    font-size: 14px;
+    font-weight: var(--font-light);
+
+    color: var(--subtext-color);
+}
+
+
+/* ========================================
+   12. FOOTER
+======================================== */
+
+.footer {
+    padding: 30px var(--side-padding);
+
+    background-color: var(--secondary-color);
+
+    color: var(--subtext-color);
+}
+
+.footer_logo {
+    font-size: 20px;
+    font-weight: var(--font-bold);
+}
+
+.copyright {
+    margin-top: 12px;
+
+    font-size: 10px;
+    font-weight: var(--font-regular);
+}
+
+
+/* ========================================
+   13. RESPONSIVE
+======================================== */
+
+@media screen and (max-width: 360px) {
+
+    .hashtag_wrap {
+        gap: 10px;
+    }
+
+    .hashtag_btn {
+        min-width: 75px;
+
+        padding: 0 10px;
+    }
+
+    .section_title {
+        font-size: 28px;
+    }
+
+    .main_order_btn {
+        font-size: 18px;
+    }
+
+    .side_menu_nav a {
+        font-size: 14px;
+    }
+
+}
+
+@media screen and (max-width: 320px) {
+
+    .recommend_card {
+        width: 230px;
+    }
+
+    .prev_card {
+        transform: translateX(calc(-50% - 257px));
+    }
+
+    .next_card {
+        transform: translateX(calc(-50% + 257px));
+    }
+
+    .slider_prev {
+        left: 0;
+    }
+
+    .slider_next {
+        right: 0;
+    }
+
+}
+
+
+/* 모션 최소화 설정 대응 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .menu_layer,
+    .menu_overlay,
+    .side_menu {
+        transition: none;
+    }
+
+}
+
+/* ========================================
+   14. SECTION 2 - CAROUSEL ANIMATION
+======================================== */
+.recommend_slider { --slide-distance: 287px; isolation: isolate; }
+.recommend_card { opacity: 0.8; }
+.recommend_slider .prev_card { transform: translateX(calc(-50% - var(--slide-distance))) scale(0.96); }
+.recommend_slider .next_card { transform: translateX(calc(-50% + var(--slide-distance))) scale(0.96); }
+.recommend_slider .active_card { opacity: 1; }
+.recommend_slider .far_right { transform: translateX(calc(-50% + var(--slide-distance) * 2)) scale(0.96); }
+.recommend_slider .far_left { transform: translateX(calc(-50% - var(--slide-distance) * 2)) scale(0.96); }
+.recommend_slider.is_moving .recommend_card {
+    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1), top 450ms cubic-bezier(0.22, 1, 0.36, 1), opacity 450ms ease, background-color 450ms ease;
+}
+.slider_btn { z-index: 5; }
+.pagination_dot { transition: width 300ms ease, height 300ms ease, background-color 300ms ease, border-color 300ms ease; }
+@media screen and (max-width: 320px) {
+    .recommend_slider { --slide-distance: 257px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .recommend_slider.is_moving .recommend_card, .pagination_dot { transition: none; }
+}

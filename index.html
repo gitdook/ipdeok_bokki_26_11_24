@@ -1,0 +1,1252 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>입덕볶이</title>
+
+    <!-- Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="wrap">
+
+        <!-- ==================== HEADER ==================== -->
+
+        <header class="header">
+
+            <div class="header_inner">
+
+                <a href="index.html" class="logo" aria-label="입덕볶이 홈">
+                    <span>LOGO</span>
+                </a>
+
+                <button
+                    type="button"
+                    class="menu_btn"
+                    aria-label="메뉴 열기"
+                    aria-expanded="false"
+                    aria-controls="side_menu"
+                >
+                    <i data-lucide="menu"></i>
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ==================== SIDE MENU ==================== -->
+
+        <div class="menu_layer" inert>
+
+            <!-- 배경 오버레이 -->
+
+            <div class="menu_overlay" aria-hidden="true"></div>
+
+            <!-- 사이드 메뉴 -->
+
+            <aside
+                class="side_menu"
+                id="side_menu"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="side_menu_title"
+            >
+
+                <div class="side_menu_header">
+
+                    <h2 class="side_menu_title" id="side_menu_title">
+                        MENU
+                    </h2>
+
+                    <button
+                        type="button"
+                        class="menu_close_btn"
+                        aria-label="메뉴 닫기"
+                    >
+                        <i data-lucide="x"></i>
+                    </button>
+
+                </div>
+
+                <nav class="side_menu_nav">
+
+                    <a href="#">
+                        <span>리스트페이지</span>
+                        <i data-lucide="chevron-right"></i>
+                    </a>
+
+                    <a href="#">
+                        <span>상세페이지</span>
+                        <i data-lucide="chevron-right"></i>
+                    </a>
+
+                    <a href="#">
+                        <span>결제페이지</span>
+                        <i data-lucide="chevron-right"></i>
+                    </a>
+
+                    <a href="#">
+                        <span>결제</span>
+                        <i data-lucide="chevron-right"></i>
+                    </a>
+
+                </nav>
+
+            </aside>
+
+        </div>
+
+
+        <main>
+
+            <!-- ==================== HERO ==================== -->
+
+            <section class="hero">
+                <span>HERO IMAGE</span>
+            </section>
+
+
+            
+<!-- ==================== SECTION 1 ==================== -->
+
+<section class="section_1">
+
+    <div class="order_wrap">
+
+        <!-- 배달 주문하기 -->
+
+        <a href="sub/list/list.html"
+           class="main_order_btn delivery_btn">
+
+            <i data-lucide="shopping-cart"></i>
+
+            <span>배달 주문하기</span>
+
+        </a>
+
+
+        <!-- 전화 주문하기 : 전화번호 입력 예정 -->
+
+        <a href="tel:010-6866-2139" class="main_order_btn">
+
+            <i data-lucide="phone"></i>
+
+            <span>전화 주문하기</span>
+
+        </a>
+
+
+        <!-- 쿠폰 사용 : 링크 입력 예정 -->
+
+        <a href="sub/detail/detail.html" class="main_order_btn">
+
+            <i data-lucide="ticket"></i>
+
+            <span>쿠폰 사용</span>
+
+        </a>
+
+    </div>
+
+</section>
+
+            <!-- ==================== SECTION 2 ==================== -->
+
+            <section class="section_2" id="section_2">
+
+                <h2 class="section_title">
+                    이달의 추천 메뉴
+                </h2>
+
+
+                <!-- 해시태그 버튼 -->
+
+                <div class="hashtag_wrap recommend_hashtag">
+
+                    <button
+                        type="button"
+                        class="hashtag_btn active"
+                        aria-pressed="true"
+                    >
+                        #떡볶이
+                    </button>
+
+                    <button
+                        type="button"
+                        class="hashtag_btn"
+                        aria-pressed="false"
+                    >
+                        #순대
+                    </button>
+
+                    <button
+                        type="button"
+                        class="hashtag_btn"
+                        aria-pressed="false"
+                    >
+                        #튀김
+                    </button>
+
+                </div>
+
+
+                <!-- 추천 메뉴 슬라이드 -->
+
+                <div class="recommend_wrap">
+
+                    <div class="recommend_slider">
+
+                        <!-- 이전 카드 -->
+
+                        <article
+                            class="recommend_card prev_card"
+                            aria-hidden="true"
+                        ></article>
+
+
+                        <!-- 중앙 카드 -->
+
+                        <article class="recommend_card active_card">
+
+                            <div class="card_content">
+
+                                <p class="best_rank">
+                                    BEST 1
+                                </p>
+
+                                <h3 class="menu_title">
+                                    떡볶이 타이틀 작성
+                                </h3>
+
+                                <a
+                                    href="sub/detail/detail.html"
+                                    class="order_btn"
+                                >
+                                    주문하기
+                                </a>
+
+                            </div>
+
+                            <div class="recommend_img">
+                                <span>IMAGE</span>
+                            </div>
+
+                        </article>
+
+
+                        <!-- 다음 카드 -->
+
+                        <article
+                            class="recommend_card next_card"
+                            aria-hidden="true"
+                        ></article>
+
+                    </div>
+
+
+                    <!-- 이전 버튼 -->
+
+                    <button
+                        type="button"
+                        class="slider_btn slider_prev"
+                        aria-label="이전 추천 메뉴"
+                    >
+                        <i data-lucide="chevron-left"></i>
+                    </button>
+
+
+                    <!-- 다음 버튼 -->
+
+                    <button
+                        type="button"
+                        class="slider_btn slider_next"
+                        aria-label="다음 추천 메뉴"
+                    >
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+
+
+                    <!-- 페이지네이션 -->
+
+                    <div class="pagination">
+
+                        <button
+                            type="button"
+                            class="pagination_dot"
+                            aria-label="추천 메뉴 1"
+                            aria-pressed="false"
+                        ></button>
+
+                        <button
+                            type="button"
+                            class="pagination_dot active"
+                            aria-label="추천 메뉴 2"
+                            aria-pressed="true"
+                        ></button>
+
+                        <button
+                            type="button"
+                            class="pagination_dot"
+                            aria-label="추천 메뉴 3"
+                            aria-pressed="false"
+                        ></button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================== SECTION 3 ==================== -->
+
+            <section class="section_3" id="section_3">
+
+                <h2 class="section_title">
+                    메뉴
+                </h2>
+
+
+                
+<!-- 메뉴 카테고리 -->
+
+<div class="hashtag_wrap menu_hashtag">
+
+    <button
+        type="button"
+        class="hashtag_btn active"
+        aria-pressed="true"
+    >
+        #떡볶이
+    </button>
+
+    <button
+        type="button"
+        class="hashtag_btn"
+        aria-pressed="false"
+    >
+        #순대
+    </button>
+
+    <button
+        type="button"
+        class="hashtag_btn"
+        aria-pressed="false"
+    >
+        #튀김
+    </button>
+
+</div>
+
+
+
+                <!-- 메뉴 콘텐츠 -->
+
+                <div class="menu_wrap" id="menu_wrap"></div>
+
+
+                <!-- 전체 메뉴 보기 -->
+
+                <a href="sub/list/list.html" class="more_btn">
+
+                    전체 메뉴 보기
+
+                    <i data-lucide="chevron-right"></i>
+
+                </a>
+
+            </section>
+
+
+            <!-- ==================== SECTION 4 ==================== -->
+
+            <section class="section_4" id="section_4">
+
+                <h2 class="section_title">
+                    입덕볶이 소식
+                </h2>
+
+                <p class="section_desc">
+                    입덕볶이의 새로운 소식을 만나보세요.
+                </p>
+
+
+                <!-- 소식 탭메뉴 -->
+
+                <div class="news_tab_wrap">
+
+                    <button
+                        type="button"
+                        class="news_tab active"
+                        aria-pressed="true"
+                    >
+                        공지사항
+                    </button>
+
+                    <button
+                        type="button"
+                        class="news_tab"
+                        aria-pressed="false"
+                    >
+                        이벤트
+                    </button>
+
+                    <button
+                        type="button"
+                        class="news_tab"
+                        aria-pressed="false"
+                    >
+                        브랜드 소식
+                    </button>
+
+                </div>
+
+
+                <!-- 소식 콘텐츠 -->
+
+                <div class="news_wrap" id="news_wrap"></div>
+
+            </section>
+
+        </main>
+
+
+        <!-- ==================== FOOTER ==================== -->
+
+        <footer class="footer">
+
+            <p class="footer_logo">
+                입덕볶이
+            </p>
+
+            <p class="copyright">
+                COPYRIGHT &copy; 입덕볶이.
+                ALL RIGHTS RESERVED.
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+
+    <script>
+
+        /* ========================================
+           1. Lucide 아이콘 초기화
+        ======================================== */
+
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+
+
+        /* ========================================
+           2. 햄버거 사이드 메뉴
+        ======================================== */
+
+        const menuBtn =
+            document.querySelector('.menu_btn');
+
+        const menuCloseBtn =
+            document.querySelector('.menu_close_btn');
+
+        const menuLayer =
+            document.querySelector('.menu_layer');
+
+        const sideMenu =
+            document.querySelector('.side_menu');
+
+        const menuOverlay =
+            document.querySelector('.menu_overlay');
+
+        const sideMenuLinks =
+            document.querySelectorAll('.side_menu_nav a');
+
+        const pageContent =
+            document.querySelectorAll('.header, main, .footer');
+
+
+        // 사이드 메뉴 열기
+
+        function openMenu() {
+
+            menuLayer.inert = false;
+
+            menuLayer.classList.add('active');
+
+            document.body.classList.add('menu_open');
+
+            menuBtn.setAttribute('aria-expanded', 'true');
+
+            pageContent.forEach(function (element) {
+                element.inert = true;
+            });
+
+            menuCloseBtn.focus();
+
+        }
+
+
+        // 사이드 메뉴 닫기
+
+        function closeMenu() {
+
+            menuLayer.classList.remove('active');
+
+            document.body.classList.remove('menu_open');
+
+            pageContent.forEach(function (element) {
+                element.inert = false;
+            });
+
+            menuBtn.setAttribute('aria-expanded', 'false');
+
+            menuBtn.focus();
+
+            menuLayer.inert = true;
+
+        }
+
+
+        // 햄버거 메뉴 클릭
+
+        menuBtn.addEventListener('click', openMenu);
+
+
+        // 닫기 버튼 클릭
+
+        menuCloseBtn.addEventListener('click', closeMenu);
+
+
+        // 배경 클릭
+
+        menuOverlay.addEventListener('click', closeMenu);
+
+
+        // 메뉴 항목 클릭
+
+        sideMenuLinks.forEach(function (link) {
+
+            link.addEventListener('click', function (event) {
+
+                // 임시 링크일 경우 페이지 이동 방지
+
+                if (link.getAttribute('href') === '#') {
+                    event.preventDefault();
+                }
+
+                closeMenu();
+
+            });
+
+        });
+
+
+        // 키보드 제어
+
+        document.addEventListener('keydown', function (event) {
+
+            if (!menuLayer.classList.contains('active')) {
+                return;
+            }
+
+            // ESC 키로 닫기
+
+            if (event.key === 'Escape') {
+                closeMenu();
+            }
+
+
+            // 메뉴 내부에서 Tab 키 이동
+
+            if (event.key === 'Tab') {
+
+                const focusableElements =
+                    sideMenu.querySelectorAll('button, a[href]');
+
+                const firstElement =
+                    focusableElements[0];
+
+                const lastElement =
+                    focusableElements[focusableElements.length - 1];
+
+                if (
+                    event.shiftKey &&
+                    document.activeElement === firstElement
+                ) {
+
+                    event.preventDefault();
+                    lastElement.focus();
+
+                } else if (
+                    !event.shiftKey &&
+                    document.activeElement === lastElement
+                ) {
+
+                    event.preventDefault();
+                    firstElement.focus();
+
+                }
+
+            }
+
+        });
+
+
+        /* ========================================
+           3. 공통 활성화 함수
+        ======================================== */
+
+        function setActiveButton(buttons, selectedIndex) {
+
+            buttons.forEach(function (button, index) {
+
+                const isActive = index === selectedIndex;
+
+                button.classList.toggle('active', isActive);
+
+                button.setAttribute(
+                    'aria-pressed',
+                    String(isActive)
+                );
+
+            });
+
+        }
+
+
+        
+/* ========================================
+   4. 이미지 적용 함수
+======================================== */
+
+function setImage(container, imagePath) {
+
+    container.style.backgroundImage = 'none';
+
+    container.dataset.image = imagePath;
+
+    const placeholder =
+        container.querySelector('span');
+
+    if (placeholder) {
+        placeholder.hidden = false;
+    }
+
+
+    // 이미지 경로가 입력되지 않은 경우
+
+    if (!imagePath || imagePath === '#') {
+        return;
+    }
+
+
+    // 이미지 불러오기
+
+    const image = new Image();
+
+    image.onload = function () {
+
+        if (container.dataset.image !== imagePath) {
+            return;
+        }
+
+        container.style.backgroundImage =
+            'url("' + imagePath + '")';
+
+        if (placeholder) {
+            placeholder.hidden = true;
+        }
+
+    };
+
+
+    // 이미지 로딩 실패 시 회색 배경 유지
+
+    image.onerror = function () {
+
+        if (container.dataset.image !== imagePath) return;
+
+        container.style.backgroundImage = 'none';
+
+    };
+
+    image.src = imagePath;
+
+}
+
+
+        
+/* ========================================
+   5. 로고 및 Hero 이미지
+======================================== */
+
+
+// 로고 이미지 입력
+
+setImage(
+    document.querySelector('.logo'),
+    'img/logo.png'
+);
+
+
+// Hero 배경 이미지 입력
+
+setImage(
+    document.querySelector('.hero'),
+    'img/떡볶이1.webp'
+);
+
+
+        
+/* ========================================
+   6. SECTION 2 추천 메뉴 데이터
+======================================== */
+
+const recommendData = [
+
+    // #떡볶이
+
+    [
+        {
+            rank: 'BEST 1',
+            title: '시그니처 입덕볶이',
+            image: 'img/떡볶이4.jpg',
+            link: 'sub/list/list.html#tteokbokki'
+        },
+        {
+            rank: 'BEST 2',
+            title: '학교앞 분식집 떡볶이',
+            image: 'img/떡볶이2.jpg',
+            link: 'sub/list/list.html#tteokbokki'
+        },
+        {
+            rank: 'BEST 3',
+            title: '즉석 떡볶이 ',
+            image: 'img/떡볶이3.webp',
+            link: 'sub/list/list.html#tteokbokki'
+        }
+    ],
+
+
+    // #순대
+
+    [
+        {
+            rank: 'BEST 1',
+            title: '찹쌀 순대',
+            image: 'img/순대.jpg',
+            link: 'sub/list/list.html#sundae'
+        },
+        {
+            rank: 'BEST 2',
+            title: '고기 순대 8ea',
+            image: 'img/순대2.jpg',
+            link: 'sub/list/list.html#sundae'
+        },
+        {
+            rank: 'BEST 3',
+            title: '추천 메뉴 3',
+            image: 'img/순대3.jpg',
+            link: 'sub/list/list.html#sundae'
+        }
+    ],
+
+
+    // #튀김
+
+    [
+        {
+            rank: 'BEST 1',
+            title: '새우 튀김',
+            image: 'img/새우튀김.jpg',
+            link: 'sub/list/list.html#twigim'
+        },
+        {
+            rank: 'BEST 2',
+            title: '모듬 튀김',
+            image: 'img/모듬튀김.jpg',
+            link: 'sub/list/list.html#twigim'
+        },
+        {
+            rank: 'BEST 3',
+            title: '추천 메뉴 3',
+            image: 'img/튀김3.jpg',
+            link: 'sub/list/list.html#twigim'
+        }
+    ]
+
+];
+
+
+        /* ========================================
+           7. SECTION 2 슬라이드 기능
+        ======================================== */
+
+        let currentCategory = 0;
+        let currentSlide = 1;
+
+        const recommendHashtags =
+            document.querySelectorAll(
+                '.recommend_hashtag .hashtag_btn'
+            );
+
+        const paginationDots =
+            document.querySelectorAll('.pagination_dot');
+
+        const recommendSlider = document.querySelector('.recommend_slider');
+        const prevBtn = document.querySelector('.slider_prev');
+        const nextBtn = document.querySelector('.slider_next');
+        const template = recommendSlider.querySelector('.active_card').innerHTML;
+        let cards = Array.from(recommendSlider.querySelectorAll('.recommend_card'));
+        let moving = false;
+        let motionTimer;
+
+        function fillCard(card, index) {
+            const data = recommendData[currentCategory][index];
+            if (!card.querySelector('.card_content')) card.innerHTML = template;
+            card.querySelector('.best_rank').textContent = data.rank;
+            card.querySelector('.menu_title').textContent = data.title;
+            card.querySelector('.order_btn').href = data.link;
+            setImage(card.querySelector('.recommend_img'), data.image);
+        }
+
+        function placeCard(card, position) {
+            card.classList.remove('prev_card', 'active_card', 'next_card');
+            card.classList.add(['prev_card', 'active_card', 'next_card'][position]);
+            card.setAttribute('aria-hidden', String(position !== 1));
+            card.inert = position !== 1;
+        }
+
+        function renderRecommend() {
+            clearTimeout(motionTimer);
+            moving = false;
+            recommendSlider.classList.remove('is_moving');
+            const length = recommendData[currentCategory].length;
+            cards.forEach(function (card, position) {
+                placeCard(card, position);
+                fillCard(card, (currentSlide + position - 1 + length) % length);
+            });
+            setActiveButton(paginationDots, currentSlide);
+        }
+
+        function moveSlide(direction) {
+            if (moving) return;
+            const length = recommendData[currentCategory].length;
+            currentSlide = (currentSlide + direction + length) % length;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                renderRecommend();
+                return;
+            }
+            moving = true;
+            const outgoing = direction > 0 ? cards[0] : cards[2];
+            // 화면 밖 카드를 반대편으로 순간 이동한 후 새 메뉴로 재사용
+            recommendSlider.classList.remove('is_moving');
+            outgoing.classList.remove('prev_card', 'next_card');
+            outgoing.classList.add(direction > 0 ? 'far_right' : 'far_left');
+            fillCard(outgoing, (currentSlide + direction + length) % length);
+            void recommendSlider.offsetWidth;
+            recommendSlider.classList.add('is_moving');
+            cards = direction > 0 ? [cards[1], cards[2], cards[0]] : [cards[2], cards[0], cards[1]];
+            cards.forEach(function (card, position) {
+                card.classList.remove('far_right', 'far_left');
+                placeCard(card, position);
+            });
+            setActiveButton(paginationDots, currentSlide);
+            motionTimer = setTimeout(function () {
+                recommendSlider.classList.remove('is_moving');
+                moving = false;
+            }, 450);
+        }
+
+        prevBtn.addEventListener('click', function () { moveSlide(-1); });
+        nextBtn.addEventListener('click', function () { moveSlide(1); });
+
+        recommendHashtags.forEach(function (button, index) {
+            button.addEventListener('click', function () {
+                currentCategory = index;
+                currentSlide = 1;
+                setActiveButton(recommendHashtags, index);
+                renderRecommend();
+            });
+        });
+
+        paginationDots.forEach(function (button, index) {
+            button.addEventListener('click', function () {
+                if (moving || index === currentSlide) return;
+                const length = recommendData[currentCategory].length;
+                moveSlide((index - currentSlide + length) % length === 1 ? 1 : -1);
+            });
+        });
+
+        /* ========================================
+           8. 모바일 스와이프
+        ======================================== */
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        recommendSlider.addEventListener(
+            'touchstart',
+            function (event) {
+
+                touchStartX = event.touches[0].clientX;
+                touchStartY = event.touches[0].clientY;
+
+            },
+            { passive: true }
+        );
+
+        recommendSlider.addEventListener(
+            'touchend',
+            function (event) {
+
+                const touchEndX =
+                    event.changedTouches[0].clientX;
+
+                const touchEndY =
+                    event.changedTouches[0].clientY;
+
+                const distanceX =
+                    touchStartX - touchEndX;
+
+                const distanceY =
+                    touchStartY - touchEndY;
+
+                if (
+                    Math.abs(distanceX) > 40 &&
+                    Math.abs(distanceX) > Math.abs(distanceY)
+                ) {
+
+                    if (distanceX > 0) {
+                        moveSlide(1);
+                    } else {
+                        moveSlide(-1);
+                    }
+
+                }
+
+            },
+            { passive: true }
+        );
+
+        renderRecommend();
+
+
+        
+/* ========================================
+   9. SECTION 3 메뉴 데이터
+======================================== */
+
+
+const menuData = [
+
+    // #떡볶이
+
+    [
+        {
+            title: '입~덕볶이',
+            image: 'img/떡볶이4.jpg'
+        },
+        {
+            title: '즉석 떡볶이',
+            image: 'img/떡볶이3.webp'
+        },
+        {
+            title: '학교앞 분식집 떡볶이',
+            image: 'img/떡볶이2.jpg'
+        },
+        {
+            title: '국물 떡볶이',
+            image: 'img/떡볶이1.webp'
+        }
+    ],
+
+
+    // #순대
+
+    [
+        {
+            title: '찹쌀 순대',
+            image: 'img/순대.jpg'
+        },
+        {
+            title: '고기 순대 8ea',
+            image: 'img/순대2.jpg'
+        }
+    ],
+
+
+    // #튀김
+
+    [
+        {
+            title: '새우 튀김',
+            image: 'img/새우튀김.jpg'
+        },
+        {
+            title: '모듬 튀김',
+            image: 'img/모듬튀김.jpg'
+        }
+    ]
+
+];
+
+
+
+// 카테고리별 리스트 페이지 이동 경로
+
+const categoryLinks = [
+
+    'sub/list/list.html#tteokbokki',
+
+    'sub/list/list.html#sundae',
+
+    'sub/list/list.html#twigim'
+
+];
+
+
+const menuHashtags =
+    document.querySelectorAll(
+        '.menu_hashtag .hashtag_btn'
+    );
+
+const menuWrap =
+    document.querySelector('#menu_wrap');
+
+
+// 메뉴 콘텐츠 생성
+
+function renderMenu(categoryIndex) {
+
+    menuWrap.innerHTML = '';
+
+    menuData[categoryIndex].forEach(function (data) {
+
+        const menuItem =
+            document.createElement('a');
+
+        menuItem.className = 'menu_item';
+
+
+        // 상세페이지 대신 카테고리별 리스트 페이지 연결
+
+        menuItem.href =
+            categoryLinks[categoryIndex];
+
+
+        // 메뉴 콘텐츠 구성
+
+        menuItem.innerHTML = `
+            <div class="menu_img">
+                <span>IMAGE</span>
+            </div>
+            <h3 class="menu_item_title"></h3>
+        `;
+
+
+        // 메뉴 타이틀 적용
+
+        menuItem.querySelector(
+            '.menu_item_title'
+        ).textContent = data.title;
+
+
+        // 메뉴 이미지 적용
+
+        setImage(
+            menuItem.querySelector('.menu_img'),
+            data.image
+        );
+
+
+        // 메뉴 콘텐츠 추가
+
+        menuWrap.appendChild(menuItem);
+
+    });
+
+}
+
+
+// 해시태그 버튼 활성화 및 메뉴 변경
+
+menuHashtags.forEach(function (button, index) {
+
+    button.addEventListener('click', function () {
+
+        setActiveButton(
+            menuHashtags,
+            index
+        );
+
+        renderMenu(index);
+
+    });
+
+});
+
+
+// 초기 화면 : 떡볶이 카테고리
+
+renderMenu(0);
+
+
+        /* ========================================
+           10. SECTION 4 소식 데이터
+        ======================================== */
+
+        const newsData = [
+
+            // 공지사항
+
+            [
+                {
+                    category: '공지사항',
+                    title: '공지사항 타이틀 1',
+                    date: 'YYYY.MM.DD'
+                },
+                {
+                    category: '공지사항',
+                    title: '공지사항 타이틀 2',
+                    date: 'YYYY.MM.DD'
+                },
+                {
+                    category: '공지사항',
+                    title: '공지사항 타이틀 3',
+                    date: 'YYYY.MM.DD'
+                }
+            ],
+
+            // 이벤트
+
+            [
+                {
+                    category: '이벤트',
+                    title: '이벤트 타이틀 1',
+                    date: 'YYYY.MM.DD'
+                },
+                {
+                    category: '이벤트',
+                    title: '이벤트 타이틀 2',
+                    date: 'YYYY.MM.DD'
+                },
+                {
+                    category: '이벤트',
+                    title: '이벤트 타이틀 3',
+                    date: 'YYYY.MM.DD'
+                }
+            ],
+
+            // 브랜드 소식
+
+            [
+                {
+                    category: '브랜드 소식',
+                    title: '브랜드 소식 타이틀 1',
+                    date: 'YYYY.MM.DD'
+                },
+                {
+                    category: '브랜드 소식',
+                    title: '브랜드 소식 타이틀 2',
+                    date: 'YYYY.MM.DD'
+                },
+                {
+                    category: '브랜드 소식',
+                    title: '브랜드 소식 타이틀 3',
+                    date: 'YYYY.MM.DD'
+                }
+            ]
+
+        ];
+
+        const newsTabs =
+            document.querySelectorAll('.news_tab');
+
+        const newsWrap =
+            document.querySelector('#news_wrap');
+
+
+        // 소식 콘텐츠 생성
+
+        function renderNews(categoryIndex) {
+
+            newsWrap.innerHTML = '';
+
+            newsData[categoryIndex].forEach(function (data) {
+
+                const newsItem =
+                    document.createElement('article');
+
+                newsItem.className = 'news_item';
+
+                newsItem.innerHTML = `
+                    <p class="news_subtitle"></p>
+                    <h3 class="news_title"></h3>
+                    <p class="news_date"></p>
+                `;
+
+                newsItem.querySelector(
+                    '.news_subtitle'
+                ).textContent = data.category;
+
+                newsItem.querySelector(
+                    '.news_title'
+                ).textContent = data.title;
+
+                newsItem.querySelector(
+                    '.news_date'
+                ).textContent = data.date;
+
+                newsWrap.appendChild(newsItem);
+
+            });
+
+        }
+
+
+        // 소식 탭메뉴 전환
+
+        newsTabs.forEach(function (button, index) {
+
+            button.addEventListener('click', function () {
+
+                setActiveButton(
+                    newsTabs,
+                    index
+                );
+
+                renderNews(index);
+
+            });
+
+        });
+
+        renderNews(0);
+
+
+     
+
+    </script>
+
+</body>
+
+</html>
