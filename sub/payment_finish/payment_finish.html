@@ -21,7 +21,7 @@
 <section class="reveal"><button class="accordion" id="toggle" aria-expanded="true" aria-controls="order_panel"><span>주문 내역 <span class="red" id="count"></span></span><i data-lucide="chevron-up"></i></button><div class="order_panel" id="order_panel"><div class="order_inner" id="items"></div></div><p id="collapsed_summary" class="muted" hidden></p></section>
 <section class="reveal"><h2>결제 정보</h2><div class="row"><span class="muted">결제수단</span><span id="method"></span></div><div class="row"><span class="muted">총 주문 금액</span><span id="subtotal"></span></div><div class="row"><span class="muted">배달비</span><span id="fee"></span></div><div class="row"><span class="muted">쿠폰 할인</span><span class="red" id="discount"></span></div><p class="small muted" id="coupon"></p><div class="row total"><strong>최종 결제 금액</strong><strong id="total"></strong></div><div class="row small muted"><span>결제 일시</span><span id="paid_at"></span></div></section>
 <section class="support reveal"><i data-lucide="headset"></i><div><strong>주문에 문제가 있으신가요?</strong><p class="muted small">주문 관련 문의는 매장에 연락해 주세요.</p><p class="muted small" id="contact_note">매장 전화번호는 준비 중입니다.</p></div></section>
-</main>
+<section id="guest_offer" class="member_offer" hidden><strong>다음 주문은 더 편리하게!</strong><p>회원 전용 쿠폰과 주문 내역을 이용해 보세요.</p><a href="../signup/signup.html">회원가입하고 혜택 받기</a></section></main>
 <section id="empty" hidden class="empty"><i data-lucide="receipt-text"></i><h2>완료된 주문이 없습니다.</h2><p class="muted">메뉴를 선택하고 결제를 진행해 주세요.</p></section>
 <footer class="actions"><a class="primary" href="../../index.html">홈으로 돌아가기</a><a class="secondary" href="../list/list.html">메뉴 더 둘러보기</a></footer>
 </div>
@@ -38,7 +38,7 @@ function icon(name){const el=node('i');el.setAttribute('data-lucide',name);retur
 if (!order || !Array.isArray(order.items) || !order.items.length || !Number.isFinite(order.totalPrice)) {
     $('#empty').hidden=false;
 } else {
-    $('#receipt').hidden=false;
+    $('#receipt').hidden=false; $('#guest_offer').hidden=order.memberOrder!==false;
     const delivery=order.mode==='delivery';
     put('order_id','주문번호 '+order.orderId);
     put('eta_label',delivery?'예상 배달 시간':'예상 조리 시간');

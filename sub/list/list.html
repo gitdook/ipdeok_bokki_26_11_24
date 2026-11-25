@@ -18,6 +18,8 @@
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="../../css/common.css">
+<link rel="stylesheet" href="../../css/navigation.css">
 </head>
 
 <body>
@@ -42,7 +44,7 @@
 
                 <button
                     type="button"
-                    class="menu_btn"
+                    class="menu_btn ip-nav-trigger"
                     aria-label="메뉴 열기"
                     aria-expanded="false"
                     aria-controls="side_menu"
@@ -55,63 +57,7 @@
         </header>
 
 
-        <!-- ==================== SIDE MENU ==================== -->
-
-        <div class="menu_layer" inert>
-
-            <div class="menu_overlay" aria-hidden="true"></div>
-
-            <aside
-                class="side_menu"
-                id="side_menu"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="side_menu_title"
-            >
-
-                <div class="side_menu_header">
-
-                    <h2 id="side_menu_title" class="side_menu_title">
-                        MENU
-                    </h2>
-
-                    <button
-                        type="button"
-                        class="menu_close_btn"
-                        aria-label="메뉴 닫기"
-                    >
-                        <i data-lucide="x"></i>
-                    </button>
-
-                </div>
-
-                <nav class="side_menu_nav">
-
-                    <a href="#">
-                        <span>리스트페이지</span>
-                        <i data-lucide="chevron-right"></i>
-                    </a>
-
-                    <a href="#">
-                        <span>상세페이지</span>
-                        <i data-lucide="chevron-right"></i>
-                    </a>
-
-                    <a href="#">
-                        <span>결제페이지</span>
-                        <i data-lucide="chevron-right"></i>
-                    </a>
-
-                    <a href="#">
-                        <span>결제</span>
-                        <i data-lucide="chevron-right"></i>
-                    </a>
-
-                </nav>
-
-            </aside>
-
-        </div>
+        
 
 
         <!-- ==================== MAIN ==================== -->
@@ -436,143 +382,6 @@
 
 
         /* ========================================
-           2. 햄버거 사이드 메뉴
-        ======================================== */
-
-        const menuBtn =
-            document.querySelector('.menu_btn');
-
-        const menuCloseBtn =
-            document.querySelector('.menu_close_btn');
-
-        const menuLayer =
-            document.querySelector('.menu_layer');
-
-        const sideMenu =
-            document.querySelector('.side_menu');
-
-        const menuOverlay =
-            document.querySelector('.menu_overlay');
-
-        const sideMenuLinks =
-            document.querySelectorAll('.side_menu_nav a');
-
-        const pageContent =
-            document.querySelectorAll('.header, main');
-
-
-        // 메뉴 열기
-
-        function openMenu() {
-
-            menuLayer.inert = false;
-
-            menuLayer.classList.add('active');
-
-            document.body.classList.add('menu_open');
-
-            menuBtn.setAttribute('aria-expanded', 'true');
-
-            pageContent.forEach(function (element) {
-                element.inert = true;
-            });
-
-            menuCloseBtn.focus();
-
-        }
-
-
-        // 메뉴 닫기
-
-        function closeMenu() {
-
-            menuLayer.classList.remove('active');
-
-            document.body.classList.remove('menu_open');
-
-            pageContent.forEach(function (element) {
-                element.inert = false;
-            });
-
-            menuBtn.setAttribute('aria-expanded', 'false');
-
-            menuBtn.focus();
-
-            menuLayer.inert = true;
-
-        }
-
-
-        menuBtn.addEventListener('click', openMenu);
-
-        menuCloseBtn.addEventListener('click', closeMenu);
-
-        menuOverlay.addEventListener('click', closeMenu);
-
-
-        // 메뉴 링크 클릭
-
-        sideMenuLinks.forEach(function (link) {
-
-            link.addEventListener('click', function (event) {
-
-                if (link.getAttribute('href') === '#') {
-                    event.preventDefault();
-                }
-
-                closeMenu();
-
-            });
-
-        });
-
-
-        // 키보드 제어
-
-        document.addEventListener('keydown', function (event) {
-
-            if (!menuLayer.classList.contains('active')) {
-                return;
-            }
-
-            if (event.key === 'Escape') {
-                closeMenu();
-            }
-
-            if (event.key === 'Tab') {
-
-                const focusableElements =
-                    sideMenu.querySelectorAll('button, a[href]');
-
-                const firstElement = focusableElements[0];
-
-                const lastElement =
-                    focusableElements[focusableElements.length - 1];
-
-                if (
-                    event.shiftKey &&
-                    document.activeElement === firstElement
-                ) {
-
-                    event.preventDefault();
-                    lastElement.focus();
-
-                } else if (
-                    !event.shiftKey &&
-                    document.activeElement === lastElement
-                ) {
-
-                    event.preventDefault();
-                    firstElement.focus();
-
-                }
-
-            }
-
-        });
-
-
-        /* ========================================
            3. 이미지 적용
         ======================================== */
 
@@ -701,6 +510,10 @@
 
     </script>
 
+<script src="../../js/common.js"></script>
+<script src="../../js/auth.js"></script>
+<script src="../../js/gift.js"></script>
+<script src="../../js/navigation.js"></script>
 </body>
 
 </html>

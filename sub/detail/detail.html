@@ -18,6 +18,8 @@
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="../../css/common.css">
+<link rel="stylesheet" href="../../css/navigation.css">
 </head>
 
 <body>
@@ -36,53 +38,14 @@
                 <img src="../../img/logo.png" alt="입덕볶이">
             </a>
 
-            <button type="button" class="menu_btn" aria-label="메뉴 열기" aria-expanded="false">
+            <button type="button" class="menu_btn ip-nav-trigger" aria-label="메뉴 열기" aria-expanded="false">
                 <i data-lucide="menu"></i>
             </button>
 
         </header>
 
 
-        <!-- ==================== SIDE MENU ==================== -->
-
-        <div class="menu_layer" inert>
-
-            <div class="menu_overlay"></div>
-
-            <aside class="side_menu">
-
-                <div class="side_menu_header">
-
-                    <h2>MENU</h2>
-
-                    <button type="button" class="menu_close_btn" aria-label="메뉴 닫기">
-                        <i data-lucide="x"></i>
-                    </button>
-
-                </div>
-
-                <nav class="side_menu_nav">
-
-                    <a href="../../index.html">
-                        홈
-                        <i data-lucide="chevron-right"></i>
-                    </a>
-
-                    <a href="../list/list.html">
-                        전체 메뉴
-                        <i data-lucide="chevron-right"></i>
-                    </a>
-
-                    <a href="../payment/payment.html">
-                        결제페이지
-                        <i data-lucide="chevron-right"></i>
-                    </a>
-
-                </nav>
-
-            </aside>
-
-        </div>
+        
 
 
         <main>
@@ -727,102 +690,6 @@
 
 
         /* ========================================
-           12. 햄버거 사이드 메뉴
-        ======================================== */
-
-        const menuBtn = document.querySelector('.menu_btn');
-
-        const menuLayer = document.querySelector('.menu_layer');
-
-        const menuCloseBtn = document.querySelector('.menu_close_btn');
-
-        const menuOverlay = document.querySelector('.menu_overlay');
-
-        const pageContent = document.querySelectorAll(
-            '.header, main, .bottom_order'
-        );
-
-
-        function openMenu() {
-
-            menuLayer.inert = false;
-
-            menuLayer.classList.add('active');
-
-            document.body.classList.add('menu_open');
-
-            menuBtn.setAttribute('aria-expanded', 'true');
-
-            pageContent.forEach(function (element) {
-                element.inert = true;
-            });
-
-            menuCloseBtn.focus();
-
-        }
-
-
-        function closeMenu() {
-
-            menuLayer.classList.remove('active');
-
-            menuLayer.inert = true;
-
-            document.body.classList.remove('menu_open');
-
-            pageContent.forEach(function (element) {
-                element.inert = false;
-            });
-
-            menuBtn.setAttribute('aria-expanded', 'false');
-
-            menuBtn.focus();
-
-        }
-
-
-        menuBtn.addEventListener('click', openMenu);
-
-        menuCloseBtn.addEventListener('click', closeMenu);
-
-        menuOverlay.addEventListener('click', closeMenu);
-
-        document.addEventListener('keydown', function (event) {
-
-            if (!menuLayer.classList.contains('active')) {
-                return;
-            }
-
-            if (event.key === 'Escape') {
-                closeMenu();
-            }
-
-            if (event.key === 'Tab') {
-
-                const elements = menuLayer.querySelectorAll('button, a[href]');
-
-                const first = elements[0];
-
-                const last = elements[elements.length - 1];
-
-                if (event.shiftKey && document.activeElement === first) {
-
-                    event.preventDefault();
-                    last.focus();
-
-                } else if (!event.shiftKey && document.activeElement === last) {
-
-                    event.preventDefault();
-                    first.focus();
-
-                }
-
-            }
-
-        });
-
-
-        /* ========================================
            13. 초기 실행
         ======================================== */
 
@@ -836,6 +703,10 @@
 
     </script>
 
+<script src="../../js/common.js"></script>
+<script src="../../js/auth.js"></script>
+<script src="../../js/gift.js"></script>
+<script src="../../js/navigation.js"></script>
 </body>
 
 </html>

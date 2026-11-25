@@ -53,3 +53,5 @@ h2 {font-size:18px;font-weight:600;margin-bottom:16px;}
 .empty {text-align:center;padding:64px 20px;}.empty svg {width:48px;height:48px;color:var(--muted);margin-bottom:16px;}
 @media(max-width:360px){.hero h2{font-size:22px;}.photo{width:60px;height:60px;}.item{gap:8px;}.item_price{font-size:13px;}.steps li{font-size:11px;}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}}
+
+.member_offer{background:#FFF1D6;border-radius:12px;padding:16px;margin:16px 0;display:grid;gap:10px;color:#333}.member_offer[hidden]{display:none}.member_offer strong{font-size:20px;color:#A62626}.member_offer button,.member_offer a{display:block;background:#A62626;color:white;border:0;border-radius:8px;padding:12px;text-align:center;font:inherit;text-decoration:none}.member_offer small{text-align:center;color:#666}

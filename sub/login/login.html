@@ -25,7 +25,7 @@
 <p id="message" role="status" aria-live="polite" hidden></p>
 <button class="primary" id="submit" disabled>로그인</button>
 </form>
-<nav class="account_links" aria-label="회원 메뉴"><button data-pending>아이디 찾기</button><button data-pending>비밀번호 찾기</button><button data-pending>회원가입</button></nav>
+<nav class="account_links" aria-label="회원 메뉴"><button data-pending>아이디 찾기</button><button data-pending>비밀번호 찾기</button><button type="button" id="signup">회원가입</button></nav>
 <div class="separator"><span>간편 로그인</span></div>
 <div class="social"><button class="kakao" data-pending><i data-lucide="message-circle"></i>카카오로 시작하기</button><button class="naver" data-pending><b>N</b>네이버로 시작하기</button></div>
 <div class="demo"><h3>테스트 계정으로 체험하기</h3><p>회원 서비스와 선물 기능을 체험할 수 있어요.</p><div class="demo_buttons"><button data-user="demo">입덕회원</button><button data-user="friend">입덕친구</button></div><small>demo / friend · 비밀번호 1234</small></div>
@@ -42,6 +42,7 @@ function clearError(){msg.hidden=true;[uid,pw].forEach(el=>el.removeAttribute('a
 function update(){submit.disabled=busy||!(uid.value.trim()&&pw.value);clearError()}
 function setBusy(value){busy=value;uid.readOnly=value;pw.readOnly=value;document.querySelectorAll('[data-user],[data-pending],#show').forEach(b=>b.disabled=value);submit.disabled=value||!(uid.value.trim()&&pw.value);submit.setAttribute('aria-busy',String(value));if(!value){submit.classList.remove('is-loading','is-success');submit.textContent='로그인'}}
 async function notice(options){if(window.IPUI?.modal)return IPUI.modal(options);message(options.title+' — '+options.message);return false}
+$('#signup').onclick=()=>{if(!busy)location.href='../signup/signup.html'+location.search};
 uid.addEventListener('input',update);pw.addEventListener('input',update);
 $('#show').addEventListener('click',()=>{const visible=pw.type==='password';pw.type=visible?'text':'password';$('#show').setAttribute('aria-pressed',String(visible));$('#show').setAttribute('aria-label',visible?'비밀번호 숨김':'비밀번호 표시');$('#show').innerHTML='<i data-lucide="'+(visible?'eye-off':'eye')+'"></i><span class="fallback">'+(visible?'숨김':'보기')+'</span>';icons()});
 document.querySelectorAll('[data-user]').forEach(b=>b.addEventListener('click',()=>{if(busy)return;uid.value=b.dataset.user;pw.value='1234';update();submit.focus();if(window.IPUI?.toast)IPUI.toast('테스트 계정이 입력되었습니다.');else message('테스트 계정이 입력되었습니다.')}));
