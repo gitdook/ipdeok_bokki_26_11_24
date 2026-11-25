@@ -1,0 +1,453 @@
+
+/* ========================================
+   1. GLOBAL VARIABLES
+======================================== */
+
+:root {
+
+    /* Layout */
+
+    --max-width: 393px;
+    --side-padding: 20px;
+    --header-height: 60px;
+
+    /* Brand Colors */
+
+    --primary-color: #777777;
+    --secondary-color: #dedede;
+    --accent-color: #555555;
+
+    /* Category Colors - 임시 무채색 */
+
+    --tteokbokki-color: #A62626;
+    --sundae-color: #4A2525;
+    --twigim-color: #FFD166;
+
+    /* Background Colors */
+
+    --body-bg: #eeeeee;
+    --section-bg: #ffffff;
+    --placeholder-color: #929292;
+
+    /* Text Colors */
+
+    --text-color: #000000;
+    --white-color: #ffffff;
+    --description-color: #838383;
+
+    /* Border */
+
+    --border-color: #dddddd;
+
+    /* Font */
+
+    --font-family: 'Noto Sans KR', sans-serif;
+
+    --font-light: 300;
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+
+}
+
+
+/* ========================================
+   2. RESET
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: auto;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: 14px;
+    font-weight: var(--font-regular);
+
+    color: var(--text-color);
+    background-color: var(--body-bg);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+
+    border: none;
+    background: none;
+
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   3. COMMON
+======================================== */
+
+.wrap {
+    width: 100%;
+    max-width: var(--max-width);
+    min-height: 100vh;
+
+    margin: 0 auto;
+
+    background-color: var(--section-bg);
+}
+
+
+/* ========================================
+   4. HEADER
+======================================== */
+
+.header {
+    position: sticky;
+    top: 0;
+
+    width: 100%;
+    height: var(--header-height);
+
+    background-color: var(--section-bg);
+
+    z-index: 10;
+}
+
+.header_inner {
+    width: 100%;
+    height: 100%;
+
+    padding: 0 var(--side-padding);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+
+    gap: 4px;
+}
+
+.logo_img {
+    width: 40px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--secondary-color);
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+
+    font-size: 10px;
+}
+
+.logo_img.image_loaded {
+    background-color: transparent;
+}
+
+.logo_text {
+    font-size: 20px;
+    font-weight: var(--font-semibold);
+}
+
+
+/* Hamburger Menu */
+
+.menu_btn {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.menu_btn svg {
+    width: 24px;
+    height: 24px;
+
+    stroke-width: 2;
+}
+
+
+/* ========================================
+   6. LIST MAIN
+======================================== */
+
+.list_main {
+    width: 100%;
+
+    padding: 10px var(--side-padding) 40px;
+}
+
+
+/* ========================================
+   7. MENU SECTION
+======================================== */
+
+.menu_section {
+    width: 100%;
+
+    margin-bottom: 30px;
+
+    /* 고정 헤더에 타이틀이 가려지지 않도록 설정 */
+
+    scroll-margin-top: calc(var(--header-height) + 10px);
+}
+
+
+/* 마지막 카테고리 스크롤 공간 확보 */
+
+.menu_section:last-child {
+    min-height: calc(100vh - var(--header-height) - 10px);
+    min-height: calc(100dvh - var(--header-height) - 10px);
+
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   8. CATEGORY TITLE
+======================================== */
+
+.category_title {
+    width: 100%;
+
+    padding: 0 12px 5px;
+
+    margin-bottom: 26px;
+
+    font-size: 20px;
+    font-weight: var(--font-bold);
+    line-height: 1.4;
+
+    text-align: left;
+
+    border-bottom: 1px solid currentColor;
+}
+
+
+/* 떡볶이 카테고리 */
+
+.tteokbokki_section .category_title {
+    color: var(--tteokbokki-color);
+}
+
+
+/* 순대 카테고리 */
+
+.sundae_section .category_title {
+    color: var(--sundae-color);
+}
+
+
+/* 튀김 카테고리 */
+
+.twigim_section .category_title {
+    color: var(--twigim-color);
+}
+
+
+/* ========================================
+   9. MENU GRID
+======================================== */
+
+.menu_wrap {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 16px;
+    row-gap: 20px;
+}
+
+
+/* 메뉴 콘텐츠 */
+
+.menu_item {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ========================================
+   10. MENU IMAGE
+======================================== */
+
+.menu_img {
+    width: 100%;
+    height: 200px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--placeholder-color);
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+}
+
+.menu_img span {
+    font-size: 12px;
+    font-weight: var(--font-medium);
+
+    color: var(--white-color);
+}
+
+
+/* ========================================
+   11. MENU INFO
+======================================== */
+
+.menu_info {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 10px 5px 0;
+}
+
+
+/* 메뉴 타이틀 */
+
+.menu_title {
+    font-size: 14px;
+    font-weight: var(--font-medium);
+    line-height: 1.4;
+
+    color: var(--text-color);
+
+    word-break: keep-all;
+}
+
+
+/* 메뉴 설명 */
+
+.menu_desc {
+    font-size: 12px;
+    font-weight: var(--font-regular);
+    line-height: 1.3;
+
+    color: var(--description-color);
+
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+
+/* 메뉴 가격 */
+
+.menu_price {
+    margin-top: auto;
+
+    padding-top: 12px;
+
+    font-size: 12px;
+    font-weight: var(--font-medium);
+    line-height: 1.4;
+
+    color: var(--description-color);
+}
+
+
+/* ========================================
+   12. RESPONSIVE
+======================================== */
+
+@media screen and (max-width: 360px) {
+
+    .menu_img {
+        height: 180px;
+    }
+
+    .menu_wrap {
+        column-gap: 12px;
+    }
+
+    .side_menu_nav a {
+        font-size: 14px;
+    }
+
+}
+
+@media screen and (max-width: 320px) {
+
+    .menu_img {
+        height: 160px;
+    }
+
+    .menu_title {
+        font-size: 13px;
+    }
+
+}
+
+
+/* 모션 최소화 설정 대응 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .menu_layer,
+    .menu_overlay,
+    .side_menu {
+        transition: none;
+    }
+
+}

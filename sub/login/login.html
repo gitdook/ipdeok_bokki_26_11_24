@@ -6,9 +6,13 @@
 <title>로그인 | 입덕볶이</title>
 <link rel="icon" href="../../img/logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+
 <link rel="stylesheet" href="css/login.css">
+<link rel="stylesheet" href="../../css/common.css">
 <script src="https://unpkg.com/lucide@latest"></script>
+<script src="../../js/common.js"></script>
 <script src="../../js/auth.js"></script>
+
 </head>
 <body>
 <main class="app">
@@ -30,15 +34,41 @@
 <script>
 const $ = s => document.querySelector(s);
 const uid = $('#uid'), pw = $('#pw'), submit = $('#submit'), msg = $('#message');
+let busy = false;
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 function icons(){if(window.lucide){lucide.createIcons();document.body.classList.add('icons-ready')}}
 function message(text){msg.textContent=text;msg.hidden=false}
-function update(){submit.disabled=!(uid.value.trim()&&pw.value);msg.hidden=true}
+function clearError(){msg.hidden=true;[uid,pw].forEach(el=>el.removeAttribute('aria-invalid'))}
+function update(){submit.disabled=busy||!(uid.value.trim()&&pw.value);clearError()}
+function setBusy(value){busy=value;uid.readOnly=value;pw.readOnly=value;document.querySelectorAll('[data-user],[data-pending],#show').forEach(b=>b.disabled=value);submit.disabled=value||!(uid.value.trim()&&pw.value);submit.setAttribute('aria-busy',String(value));if(!value){submit.classList.remove('is-loading','is-success');submit.textContent='로그인'}}
+async function notice(options){if(window.IPUI?.modal)return IPUI.modal(options);message(options.title+' — '+options.message);return false}
 uid.addEventListener('input',update);pw.addEventListener('input',update);
 $('#show').addEventListener('click',()=>{const visible=pw.type==='password';pw.type=visible?'text':'password';$('#show').setAttribute('aria-pressed',String(visible));$('#show').setAttribute('aria-label',visible?'비밀번호 숨김':'비밀번호 표시');$('#show').innerHTML='<i data-lucide="'+(visible?'eye-off':'eye')+'"></i><span class="fallback">'+(visible?'숨김':'보기')+'</span>';icons()});
-document.querySelectorAll('[data-user]').forEach(b=>b.addEventListener('click',()=>{uid.value=b.dataset.user;pw.value='1234';update();submit.focus()}));
-document.querySelectorAll('[data-pending]').forEach(b=>b.addEventListener('click',()=>message(b.textContent.trim()+' 기능은 추후 연동 예정입니다.')));
-$('#login_form').addEventListener('submit',e=>{e.preventDefault();const id=uid.value.trim();if(!['demo','friend'].includes(id)||pw.value!=='1234'){message('아이디 또는 비밀번호를 확인해 주세요.');return}if(typeof Auth==='undefined'){message('auth.js 연결을 확인해 주세요.');return}try{Auth.login(id);location.replace(Auth.destination())}catch(e){message('로그인 처리 중 오류가 발생했습니다.');console.error(e)}});
-icons();
+document.querySelectorAll('[data-user]').forEach(b=>b.addEventListener('click',()=>{if(busy)return;uid.value=b.dataset.user;pw.value='1234';update();submit.focus();if(window.IPUI?.toast)IPUI.toast('테스트 계정이 입력되었습니다.');else message('테스트 계정이 입력되었습니다.')}));
+document.querySelectorAll('[data-pending]').forEach(b=>b.addEventListener('click',()=>{if(busy)return;const name=b.textContent.trim();if(name==='회원가입'){notice({kind:'login',title:'입덕볶이 회원 혜택',message:'회원 전용 할인 쿠폰, 주문 내역, 입덕 PAY와 선물 기능을 이용할 수 있어요. 실제 회원가입은 준비 중이며 테스트 계정으로 체험할 수 있습니다.',confirmText:'확인'});}else{notice({kind:'info',title:name+' 안내',message:'프로토타입에서는 아직 지원하지 않는 기능입니다. 테스트 계정으로 로그인해 주세요.',confirmText:'확인'});}}));
+$('#login_form').addEventListener('submit',async e=>{
+    e.preventDefault();if(busy)return;
+    const id=uid.value.trim(), password=pw.value;
+    clearError();setBusy(true);submit.classList.add('is-loading');submit.innerHTML='<span class="login-spinner" aria-hidden="true"></span>로그인 중...';
+    let navigating=false;
+    try{
+        await wait(800);
+        if(!['demo','friend'].includes(id)||password!=='1234'){
+            [uid,pw].forEach(el=>el.setAttribute('aria-invalid','true'));
+            message('아이디 또는 비밀번호를 확인해 주세요.');
+            submit.classList.remove('is-loading');submit.textContent='로그인';
+            await notice({kind:'error',title:'로그인에 실패했어요',message:'아이디 또는 비밀번호가 일치하지 않습니다. 다시 확인해 주세요.',confirmText:'다시 입력하기'});
+            return;
+        }
+        if(typeof Auth==='undefined')throw new Error('auth.js 연결을 확인해 주세요.');
+        const destination=Auth.destination();Auth.login(id);
+        submit.classList.remove('is-loading');submit.classList.add('is-success');submit.innerHTML='<span class="login-check" aria-hidden="true">✓</span>로그인 완료';
+        await wait(400);location.replace(destination);navigating=true;
+    }catch(error){console.error(error);submit.classList.remove('is-loading','is-success');submit.textContent='로그인';await notice({kind:'error',title:'로그인 처리 오류',message:typeof Auth==='undefined'?'auth.js 연결을 확인해 주세요.':'로그인 처리 중 오류가 발생했습니다.',confirmText:'확인'});}
+    finally{if(!navigating){setBusy(false);if(uid.hasAttribute('aria-invalid'))pw.focus();}}
+});
+window.addEventListener('pageshow',e=>{if(e.persisted){setBusy(false);update()}});
+icons();update();
 </script>
 </body>
 </html>
