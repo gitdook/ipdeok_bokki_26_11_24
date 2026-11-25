@@ -1,12 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>결제 완료 페이지</title>
-    <link rel="stylesheet" href="css/payment_finish.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>입덕볶이 | 주문 완료</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/payment_finish.css">
+<script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-    
+<div class="wrap">
+<header class="header"><span></span><h1>주문 완료</h1><a href="../../index.html" aria-label="홈으로"><i data-lucide="house"></i></a></header>
+<main id="receipt" hidden>
+<section class="hero">
+<svg class="celebration" viewBox="0 0 112 112" aria-hidden="true"><circle class="halo" cx="56" cy="56" r="39" fill="#FFF1D6"/><circle class="disc" cx="56" cy="56" r="30" fill="#A62626"/><path class="tick" d="M41 56 L51 66 L72 45" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="rays" stroke-width="3" stroke-linecap="round"><path stroke="#F4B400" d="M56 3v8 M56 101v8 M3 56h8 M101 56h8"/><path stroke="#D62828" d="M18 18l6 6 M88 88l6 6 M18 94l6-6 M88 24l6-6"/></g></svg>
+<h2>주문이 완료되었습니다!</h2><p class="muted">맛있는 한 끼를 정성껏 준비할게요.</p><p class="order_id" id="order_id"></p><p class="demo">모의 결제 · 실제 주문 및 결제는 발생하지 않습니다.</p>
+</section>
+<section class="reveal"><div class="row heading"><h2>주문 진행 상태</h2><span class="red small">접수 대기 (예시)</span></div><div class="eta"><p id="eta_label"></p><strong id="eta"></strong><p class="muted small">예시 시간이며 실제 매장 상황과 무관합니다.</p></div><ol class="steps" id="steps"></ol><p class="muted small center">실시간 주문 상태는 아직 연동되지 않았습니다.</p></section>
+<section class="reveal"><h2>주문 매장</h2><div class="store"><div class="store_icon"><i data-lucide="store"></i></div><div class="grow"><strong id="store"></strong><p class="muted" id="mode"></p></div><a id="call" class="icon_btn" href="#" aria-label="매장 전화" hidden><i data-lucide="phone"></i></a></div><div class="info"><i data-lucide="map-pin"></i><div><strong id="location_label"></strong><p id="location"></p><p class="muted" id="table"></p></div></div><div class="info"><i data-lucide="message-square"></i><div><strong>요청사항</strong><p id="request"></p><p id="delivery_request"></p></div></div></section>
+<section class="reveal"><button class="accordion" id="toggle" aria-expanded="true" aria-controls="order_panel"><span>주문 내역 <span class="red" id="count"></span></span><i data-lucide="chevron-up"></i></button><div class="order_panel" id="order_panel"><div class="order_inner" id="items"></div></div><p id="collapsed_summary" class="muted" hidden></p></section>
+<section class="reveal"><h2>결제 정보</h2><div class="row"><span class="muted">결제수단</span><span id="method"></span></div><div class="row"><span class="muted">총 주문 금액</span><span id="subtotal"></span></div><div class="row"><span class="muted">배달비</span><span id="fee"></span></div><div class="row"><span class="muted">쿠폰 할인</span><span class="red" id="discount"></span></div><p class="small muted" id="coupon"></p><div class="row total"><strong>최종 결제 금액</strong><strong id="total"></strong></div><div class="row small muted"><span>결제 일시</span><span id="paid_at"></span></div></section>
+<section class="support reveal"><i data-lucide="headset"></i><div><strong>주문에 문제가 있으신가요?</strong><p class="muted small">주문 관련 문의는 매장에 연락해 주세요.</p><p class="muted small" id="contact_note">매장 전화번호는 준비 중입니다.</p></div></section>
+</main>
+<section id="empty" hidden class="empty"><i data-lucide="receipt-text"></i><h2>완료된 주문이 없습니다.</h2><p class="muted">메뉴를 선택하고 결제를 진행해 주세요.</p></section>
+<footer class="actions"><a class="primary" href="../../index.html">홈으로 돌아가기</a><a class="secondary" href="../list/list.html">메뉴 더 둘러보기</a></footer>
+</div>
+<script>
+// 매장 전화번호 확정 후 입력 (예: '0212345678')
+const storePhone = '';
+const $ = s => document.querySelector(s);
+const put = (id,value) => { document.getElementById(id).textContent = value; };
+const won = n => Number(n).toLocaleString('ko-KR') + '원';
+let order;
+try { order = JSON.parse(sessionStorage.getItem('completedOrder')); } catch { order = null; }
+function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
+function icon(name){const el=node('i');el.setAttribute('data-lucide',name);return el;}
+if (!order || !Array.isArray(order.items) || !order.items.length || !Number.isFinite(order.totalPrice)) {
+    $('#empty').hidden=false;
+} else {
+    $('#receipt').hidden=false;
+    const delivery=order.mode==='delivery';
+    put('order_id','주문번호 '+order.orderId);
+    put('eta_label',delivery?'예상 배달 시간':'예상 조리 시간');
+    put('eta',delivery?'30~40분':'10~15분');
+    const steps=[['clipboard-check','주문 접수'],['chef-hat','조리 중'],[delivery?'bike':'utensils',delivery?'배달 중':'준비 완료'],[delivery?'house':'circle-check',delivery?'배달 완료':'이용 완료']];
+    steps.forEach(([name,label],i)=>{const li=node('li',i===0?'current':'');const circle=node('div','step_icon');circle.append(icon(name));li.append(circle,node('span','',label));$('#steps').append(li);});
+    put('store',order.store);put('mode',delivery?'배달이용':'매장이용');
+    put('location_label',delivery?'배달 주소':'이용 매장');
+    put('location',delivery?(order.address||'미입력'):order.store);
+    put('table',delivery?'':'테이블 '+(order.table||'미입력'));
+    put('request','매장 : '+(order.request||'요청사항 없음'));
+    $('#delivery_request').hidden=!delivery;
+    put('delivery_request','배달 : '+(order.deliveryRequest||'요청사항 없음'));
+    if(storePhone){$('#call').href='tel:'+storePhone;$('#call').hidden=false;put('contact_note',storePhone);}
+    put('count',order.items.length);
+    order.items.forEach(item=>{
+        const opts=[...(item.spicy?[item.spicy]:[]),...(item.toppings||[])];
+        const total=(item.basePrice+opts.reduce((sum,o)=>sum+o.price,0))*item.quantity;
+        const row=node('article','item');const photo=node('div','photo');const img=node('img');img.alt=item.title;img.src=item.image;img.onerror=()=>{img.hidden=true;photo.textContent='IMAGE';};photo.append(img);
+        const info=node('div','grow');info.append(node('strong','',item.title),node('p','muted small',opts.map(o=>o.name+(o.price?' (+'+won(o.price)+')':'')).join(' · ')||'추가 옵션 없음'),node('p','muted small',item.quantity+'개'));
+        row.append(photo,info,node('strong','item_price',won(total)));$('#items').append(row);
+    });
+    put('collapsed_summary',order.items[0].title+(order.items.length>1?' 외 '+(order.items.length-1)+'개 메뉴':''));
+    $('#toggle').onclick=()=>{const open=$('#toggle').getAttribute('aria-expanded')==='true';$('#toggle').setAttribute('aria-expanded',String(!open));$('#order_panel').classList.toggle('closed',open);$('#order_panel').inert=open;$('#collapsed_summary').hidden=!open;};
+    put('method',order.paymentMethod);put('subtotal',won(order.subtotal));put('fee',won(order.deliveryFee));put('discount','-'+won(order.discount));put('coupon',order.coupon?.name||'');put('total',won(order.totalPrice));
+    const date=new Date(order.paidAt);put('paid_at',Number.isNaN(date.getTime())?'확인 불가':date.toLocaleString('ko-KR'));
+}
+if(window.lucide)lucide.createIcons();
+</script>
 </body>
 </html>

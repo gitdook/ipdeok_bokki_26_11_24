@@ -1,12 +1,841 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>상세 페이지</title>
+
+    <title>입덕볶이 | 메뉴 상세</title>
+
+    <!-- Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
     <link rel="stylesheet" href="css/detail.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
+
 <body>
-    
+
+    <div class="wrap">
+
+        <!-- ==================== HEADER ==================== -->
+
+        <header class="header">
+
+            <a href="../list/list.html" class="back_btn" aria-label="뒤로가기">
+                <i data-lucide="chevron-left"></i>
+            </a>
+
+            <a href="../../index.html" class="logo">
+                <img src="../../img/logo.png" alt="입덕볶이">
+            </a>
+
+            <button type="button" class="menu_btn" aria-label="메뉴 열기" aria-expanded="false">
+                <i data-lucide="menu"></i>
+            </button>
+
+        </header>
+
+
+        <!-- ==================== SIDE MENU ==================== -->
+
+        <div class="menu_layer" inert>
+
+            <div class="menu_overlay"></div>
+
+            <aside class="side_menu">
+
+                <div class="side_menu_header">
+
+                    <h2>MENU</h2>
+
+                    <button type="button" class="menu_close_btn" aria-label="메뉴 닫기">
+                        <i data-lucide="x"></i>
+                    </button>
+
+                </div>
+
+                <nav class="side_menu_nav">
+
+                    <a href="../../index.html">
+                        홈
+                        <i data-lucide="chevron-right"></i>
+                    </a>
+
+                    <a href="../list/list.html">
+                        전체 메뉴
+                        <i data-lucide="chevron-right"></i>
+                    </a>
+
+                    <a href="../payment/payment.html">
+                        결제페이지
+                        <i data-lucide="chevron-right"></i>
+                    </a>
+
+                </nav>
+
+            </aside>
+
+        </div>
+
+
+        <main>
+
+            <!-- ==================== 메뉴 기본 정보 ==================== -->
+
+            <section class="product_section">
+
+                <div class="product_img" id="product_img">
+                    <span>IMAGE</span>
+                </div>
+
+                <div class="product_info">
+
+                    <h1 class="product_title" id="product_title"></h1>
+
+                    <p class="product_desc" id="product_desc"></p>
+
+                    <p class="product_price" id="product_price"></p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================== 맵기 선택 ==================== -->
+
+            <section class="option_section" id="spicy_section">
+
+                <div class="option_header">
+
+                    <h2>맵기 선택</h2>
+
+                    <span class="required_label">필수</span>
+
+                </div>
+
+                <p class="option_desc">
+                    원하는 맵기를 선택해 주세요.
+                </p>
+
+                <div class="option_wrap" id="spicy_wrap"></div>
+
+            </section>
+
+
+            <!-- ==================== 토핑 추가 ==================== -->
+
+            <section class="option_section" id="topping_section">
+
+                <div class="option_header">
+
+                    <h2>토핑 추가</h2>
+
+                    <span class="optional_label">선택</span>
+
+                </div>
+
+                <p class="option_desc">
+                    원하는 토핑을 추가해 주세요. (복수 선택 가능)
+                </p>
+
+                <div class="option_wrap" id="topping_wrap"></div>
+
+            </section>
+
+
+            <!-- ==================== 수량 선택 ==================== -->
+
+            <section class="quantity_section">
+
+                <h2>수량</h2>
+
+                <div class="quantity_control">
+
+                    <button type="button" id="minus_btn" aria-label="수량 감소">
+                        <i data-lucide="minus"></i>
+                    </button>
+
+                    <span id="quantity">1</span>
+
+                    <button type="button" id="plus_btn" aria-label="수량 증가">
+                        <i data-lucide="plus"></i>
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================== 주문 내역 ==================== -->
+
+            <section class="summary_section">
+
+                <h2>주문 내역</h2>
+
+                <div class="summary_row">
+
+                    <span>기본 메뉴 금액</span>
+
+                    <span id="base_price">0원</span>
+
+                </div>
+
+                <div class="summary_row">
+
+                    <span>추가 옵션 금액</span>
+
+                    <span id="option_price">0원</span>
+
+                </div>
+
+                <div class="summary_row">
+
+                    <span>주문 수량</span>
+
+                    <span id="summary_quantity">1개</span>
+
+                </div>
+
+                <div class="selected_options" id="selected_options"></div>
+
+                <div class="summary_total">
+
+                    <span>총 주문 금액</span>
+
+                    <strong id="summary_total">0원</strong>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- ==================== 하단 고정 주문 영역 ==================== -->
+
+        <div class="bottom_order">
+
+            <div class="total_wrap">
+
+                <span>총 금액</span>
+
+                <strong id="total_price" aria-live="polite">0원</strong>
+
+            </div>
+
+            <button type="button" class="order_btn" id="order_btn">
+
+                <i data-lucide="shopping-cart"></i>
+
+                주문하기
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+
+    <script>
+
+        /* ========================================
+           1. 메뉴 데이터
+        ======================================== */
+
+        const menuData = {
+
+            tteokbokki01: {
+                category: 'tteokbokki',
+                title: '시그니처 입덕볶이',
+                desc: '입덕볶이만의 특제 소스로 만든 시그니처 떡볶이.',
+                price: 9900,
+                image: '../list/img/떡볶이4.jpg',
+                spicy: true,
+                topping: true
+            },
+
+            tteokbokki02: {
+                category: 'tteokbokki',
+                title: '즉석 떡볶이',
+                desc: '원하는 재료를 추가해 즐기는 나만의 떡볶이.',
+                price: 5000,
+                image: '../list/img/떡볶이3.webp',
+                spicy: true,
+                topping: true
+            },
+
+            tteokbokki03: {
+                category: 'tteokbokki',
+                title: '학교앞 분식집 떡볶이',
+                desc: '추억의 학교 앞 분식집 감성을 담은 떡볶이.',
+                price: 5000,
+                image: '../list/img/떡볶이2.jpg',
+                spicy: true,
+                topping: true
+            },
+
+            tteokbokki04: {
+                category: 'tteokbokki',
+                title: '국물 떡볶이',
+                desc: '진하고 매콤한 국물과 쫀득한 떡의 조화.',
+                price: 10900,
+                image: '../list/img/떡볶이1.webp',
+                spicy: true,
+                topping: true
+            },
+
+            sundae01: {
+                category: 'sundae',
+                title: '찹쌀 순대',
+                desc: '쫀득한 식감이 일품인 찹쌀 순대.',
+                price: 3500,
+                image: '../list/img/순대.jpg',
+                spicy: false,
+                topping: false
+            },
+
+            sundae02: {
+                category: 'sundae',
+                title: '고기 순대 8ea',
+                desc: '큼직한 고기와 풍부한 육즙이 어우러진 순대.',
+                price: 5000,
+                image: '../list/img/순대2.jpg',
+                spicy: false,
+                topping: false
+            },
+
+            twigim01: {
+                category: 'twigim',
+                title: '새우 튀김',
+                desc: '차원이 다른 바삭함과 크기. 3pcs',
+                price: 4500,
+                image: '../list/img/새우튀김.jpg',
+                spicy: false,
+                topping: false
+            },
+
+            twigim02: {
+                category: 'twigim',
+                title: '모듬 튀김',
+                desc: '다양한 종류의 튀김을 골고루 즐겨보세요.',
+                price: 4900,
+                image: '../list/img/모듬튀김.jpg',
+                spicy: false,
+                topping: false
+            }
+
+        };
+
+
+        /* ========================================
+           2. 맵기 옵션 데이터
+        ======================================== */
+
+        const spicyData = [
+
+            { name: '순한맛', price: 0 },
+            { name: '보통맛', price: 0 },
+            { name: '매운맛', price: 0 },
+            { name: '아주 매운맛', price: 0 }
+
+        ];
+
+
+        /* ========================================
+           3. 토핑 옵션 데이터
+        ======================================== */
+
+        const toppingData = [
+
+            { name: '모짜렐라 치즈', price: 2000 },
+            { name: '계란 추가', price: 1000 },
+            { name: '떡 추가', price: 1000 },
+            { name: '어묵 추가', price: 1500 },
+            { name: '비엔나 소시지', price: 2000 },
+            { name: '라면사리', price: 1500 },
+            { name: '중국 당면', price: 2000 }
+
+        ];
+
+
+        /* ========================================
+           4. 선택한 메뉴 확인
+        ======================================== */
+
+        const params = new URLSearchParams(window.location.search);
+
+        const requestedId = params.get('menu');
+
+        const menuId = Object.hasOwn(menuData, requestedId)
+            ? requestedId
+            : 'tteokbokki01';
+
+        const product = menuData[menuId];
+
+        let quantity = 1;
+
+        let selectedSpicy = product.spicy ? 1 : null;
+
+        const selectedToppings = new Set();
+
+
+        /* ========================================
+           5. 금액 표시 함수
+        ======================================== */
+
+        function formatPrice(price) {
+
+            return price.toLocaleString('ko-KR') + '원';
+
+        }
+
+
+        /* ========================================
+           6. 메뉴 기본 정보 표시
+        ======================================== */
+
+        document.title = '입덕볶이 | ' + product.title;
+
+        document.querySelector('#product_title').textContent =
+            product.title;
+
+        document.querySelector('#product_desc').textContent =
+            product.desc;
+
+        document.querySelector('#product_price').textContent =
+            formatPrice(product.price);
+
+        document.querySelector('.back_btn').href =
+            '../list/list.html#' + product.category;
+
+
+        // 메뉴 이미지
+
+        const productImg = document.querySelector('#product_img');
+
+        const image = new Image();
+
+        image.onload = function () {
+
+            productImg.style.backgroundImage =
+                'url("' + product.image + '")';
+
+            productImg.querySelector('span').hidden = true;
+
+        };
+
+        image.src = product.image;
+
+
+        /* ========================================
+           7. 맵기 선택 생성
+        ======================================== */
+
+        const spicyWrap = document.querySelector('#spicy_wrap');
+
+        if (product.spicy) {
+
+            spicyData.forEach(function (item, index) {
+
+                const option = document.createElement('label');
+
+                option.className = 'option_item';
+
+                option.innerHTML = `
+                    <input
+                        type="radio"
+                        name="spicy"
+                        value="${index}"
+                        ${index === selectedSpicy ? 'checked' : ''}
+                    >
+
+                    <span class="option_name">${item.name}</span>
+
+                    <span class="option_amount">
+                        +${formatPrice(item.price)}
+                    </span>
+                `;
+
+                option.querySelector('input').addEventListener(
+                    'change',
+                    function () {
+
+                        selectedSpicy = index;
+
+                        updatePrice();
+
+                    }
+                );
+
+                spicyWrap.appendChild(option);
+
+            });
+
+        } else {
+
+            document.querySelector('#spicy_section').hidden = true;
+
+        }
+
+
+        /* ========================================
+           8. 토핑 선택 생성
+        ======================================== */
+
+        const toppingWrap = document.querySelector('#topping_wrap');
+
+        if (product.topping) {
+
+            toppingData.forEach(function (item, index) {
+
+                const option = document.createElement('label');
+
+                option.className = 'option_item';
+
+                option.innerHTML = `
+                    <input type="checkbox" value="${index}">
+
+                    <span class="option_name">${item.name}</span>
+
+                    <span class="option_amount">
+                        +${formatPrice(item.price)}
+                    </span>
+                `;
+
+                option.querySelector('input').addEventListener(
+                    'change',
+                    function () {
+
+                        if (this.checked) {
+
+                            selectedToppings.add(index);
+
+                        } else {
+
+                            selectedToppings.delete(index);
+
+                        }
+
+                        updatePrice();
+
+                    }
+                );
+
+                toppingWrap.appendChild(option);
+
+            });
+
+        } else {
+
+            document.querySelector('#topping_section').hidden = true;
+
+        }
+
+
+        /* ========================================
+           9. 수량 선택
+        ======================================== */
+
+        const minusBtn = document.querySelector('#minus_btn');
+
+        const plusBtn = document.querySelector('#plus_btn');
+
+        minusBtn.addEventListener('click', function () {
+
+            if (quantity > 1) {
+
+                quantity--;
+
+                updatePrice();
+
+            }
+
+        });
+
+        plusBtn.addEventListener('click', function () {
+
+            if (quantity < 99) {
+
+                quantity++;
+
+                updatePrice();
+
+            }
+
+        });
+
+
+        /* ========================================
+           10. 실시간 금액 계산
+        ======================================== */
+
+        function getOptionPrice() {
+
+            let optionPrice = 0;
+
+            if (selectedSpicy !== null) {
+
+                optionPrice += spicyData[selectedSpicy].price;
+
+            }
+
+            selectedToppings.forEach(function (index) {
+
+                optionPrice += toppingData[index].price;
+
+            });
+
+            return optionPrice;
+
+        }
+
+
+        function updatePrice() {
+
+            const optionPrice = getOptionPrice();
+
+            const totalPrice =
+                (product.price + optionPrice) * quantity;
+
+
+            // 수량 표시
+
+            document.querySelector('#quantity').textContent =
+                quantity;
+
+            document.querySelector('#summary_quantity').textContent =
+                quantity + '개';
+
+            minusBtn.disabled = quantity <= 1;
+
+            plusBtn.disabled = quantity >= 99;
+
+
+            // 기본 메뉴 금액
+
+            document.querySelector('#base_price').textContent =
+                formatPrice(product.price * quantity);
+
+
+            // 추가 옵션 금액
+
+            document.querySelector('#option_price').textContent =
+                formatPrice(optionPrice * quantity);
+
+
+            // 최종 금액
+
+            document.querySelector('#summary_total').textContent =
+                formatPrice(totalPrice);
+
+            document.querySelector('#total_price').textContent =
+                formatPrice(totalPrice);
+
+
+            // 선택한 옵션 표시
+
+            const selectedOptions =
+                document.querySelector('#selected_options');
+
+            const optionNames = [];
+
+            if (selectedSpicy !== null) {
+
+                optionNames.push(spicyData[selectedSpicy].name);
+
+            }
+
+            selectedToppings.forEach(function (index) {
+
+                optionNames.push(toppingData[index].name);
+
+            });
+
+            selectedOptions.textContent = optionNames.length
+                ? '선택 옵션 : ' + optionNames.join(', ')
+                : '추가 옵션 없음';
+
+        }
+
+
+        /* ========================================
+           11. 주문하기
+        ======================================== */
+
+        document.querySelector('#order_btn').addEventListener(
+            'click',
+            function () {
+
+                const optionPrice = getOptionPrice();
+
+                const orderData = {
+
+                    menuId: menuId,
+
+                    title: product.title,
+
+                    image: product.image,
+
+                    basePrice: product.price,
+
+                    spicy: selectedSpicy !== null
+                        ? spicyData[selectedSpicy]
+                        : null,
+
+                    toppings: Array.from(selectedToppings).map(
+                        function (index) {
+                            return toppingData[index];
+                        }
+                    ),
+
+                    quantity: quantity,
+
+                    optionPrice: optionPrice,
+
+                    totalPrice:
+                        (product.price + optionPrice) * quantity
+
+                };
+
+                try {
+
+                    sessionStorage.setItem(
+                        'orderData',
+                        JSON.stringify(orderData)
+                    );
+
+                    window.location.href =
+                        '../payment/payment.html';
+
+                } catch (error) {
+
+                    alert('주문 정보를 저장하지 못했습니다. 다시 시도해 주세요.');
+
+                }
+
+            }
+        );
+
+
+        /* ========================================
+           12. 햄버거 사이드 메뉴
+        ======================================== */
+
+        const menuBtn = document.querySelector('.menu_btn');
+
+        const menuLayer = document.querySelector('.menu_layer');
+
+        const menuCloseBtn = document.querySelector('.menu_close_btn');
+
+        const menuOverlay = document.querySelector('.menu_overlay');
+
+        const pageContent = document.querySelectorAll(
+            '.header, main, .bottom_order'
+        );
+
+
+        function openMenu() {
+
+            menuLayer.inert = false;
+
+            menuLayer.classList.add('active');
+
+            document.body.classList.add('menu_open');
+
+            menuBtn.setAttribute('aria-expanded', 'true');
+
+            pageContent.forEach(function (element) {
+                element.inert = true;
+            });
+
+            menuCloseBtn.focus();
+
+        }
+
+
+        function closeMenu() {
+
+            menuLayer.classList.remove('active');
+
+            menuLayer.inert = true;
+
+            document.body.classList.remove('menu_open');
+
+            pageContent.forEach(function (element) {
+                element.inert = false;
+            });
+
+            menuBtn.setAttribute('aria-expanded', 'false');
+
+            menuBtn.focus();
+
+        }
+
+
+        menuBtn.addEventListener('click', openMenu);
+
+        menuCloseBtn.addEventListener('click', closeMenu);
+
+        menuOverlay.addEventListener('click', closeMenu);
+
+        document.addEventListener('keydown', function (event) {
+
+            if (!menuLayer.classList.contains('active')) {
+                return;
+            }
+
+            if (event.key === 'Escape') {
+                closeMenu();
+            }
+
+            if (event.key === 'Tab') {
+
+                const elements = menuLayer.querySelectorAll('button, a[href]');
+
+                const first = elements[0];
+
+                const last = elements[elements.length - 1];
+
+                if (event.shiftKey && document.activeElement === first) {
+
+                    event.preventDefault();
+                    last.focus();
+
+                } else if (!event.shiftKey && document.activeElement === last) {
+
+                    event.preventDefault();
+                    first.focus();
+
+                }
+
+            }
+
+        });
+
+
+        /* ========================================
+           13. 초기 실행
+        ======================================== */
+
+        updatePrice();
+
+        if (window.lucide) {
+
+            lucide.createIcons();
+
+        }
+
+    </script>
+
 </body>
+
 </html>

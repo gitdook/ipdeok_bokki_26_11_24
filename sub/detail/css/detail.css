@@ -1,0 +1,787 @@
+
+/* ========================================
+   1. GLOBAL VARIABLES
+======================================== */
+
+:root {
+
+    --max-width: 393px;
+    --side-padding: 20px;
+
+    /* BRAND COLORS */
+
+    --primary-color: #A62626;
+    --secondary-color: #D62828;
+    --accent-color: #F4B400;
+
+    /* BACKGROUND COLORS */
+
+    --body-bg: #eeeeee;
+    --section-bg: #ffffff;
+    --selected-bg: #fff0f0;
+    --summary-bg: #FFF1D6;
+    --image-placeholder: #eeeeee;
+
+    /* TEXT COLORS */
+
+    --text-color: #000000;
+    --white-color: #ffffff;
+    --description-color: #838383;
+    --subtext-color: #555555;
+    --inactive-color: #999999;
+
+    /* BORDER COLORS */
+
+    --border-color: #dddddd;
+
+    /* FONT */
+
+    --font-family: 'Noto Sans KR', sans-serif;
+
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+
+}
+
+
+/* ========================================
+   2. RESET
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: 14px;
+    font-weight: var(--font-regular);
+
+    color: var(--text-color);
+    background-color: var(--body-bg);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+
+    border: none;
+    background: none;
+
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   3. COMMON
+======================================== */
+
+.wrap {
+    width: 100%;
+    max-width: var(--max-width);
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0 auto;
+
+    background-color: var(--section-bg);
+}
+
+main {
+    padding-bottom: calc(170px + env(safe-area-inset-bottom));
+}
+
+h2 {
+    font-size: 20px;
+    font-weight: var(--font-semibold);
+}
+
+
+/* ========================================
+   4. HEADER
+======================================== */
+
+.header {
+    position: sticky;
+
+    top: 0;
+
+    width: 100%;
+    height: 60px;
+
+    padding: 0 var(--side-padding);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: var(--section-bg);
+
+    border-bottom: 1px solid var(--border-color);
+
+    z-index: 20;
+}
+
+.logo {
+    width: 110px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+.back_btn,
+.menu_btn {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+}
+
+.back_btn {
+    justify-content: flex-start;
+}
+
+.menu_btn {
+    justify-content: flex-end;
+}
+
+.back_btn svg,
+.menu_btn svg {
+    width: 24px;
+    height: 24px;
+
+    stroke-width: 2;
+}
+
+
+/* ========================================
+   5. SIDE MENU
+======================================== */
+
+body.menu_open {
+    overflow: hidden;
+}
+
+.menu_layer {
+    position: fixed;
+
+    top: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 100%;
+    max-width: var(--max-width);
+
+    height: 100vh;
+    height: 100dvh;
+
+    visibility: hidden;
+    pointer-events: none;
+
+    overflow: hidden;
+
+    transition: visibility 0s linear 300ms;
+
+    z-index: 100;
+}
+
+.menu_layer.active {
+    visibility: visible;
+    pointer-events: auto;
+
+    transition-delay: 0s;
+}
+
+.menu_overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background-color: rgba(0, 0, 0, 0.5);
+
+    opacity: 0;
+
+    transition: opacity 300ms ease;
+}
+
+.menu_layer.active .menu_overlay {
+    opacity: 1;
+}
+
+.side_menu {
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    width: calc(100% * 2 / 3);
+    height: 100%;
+
+    background-color: var(--section-bg);
+
+    transform: translateX(100%);
+
+    transition: transform 300ms ease;
+
+    overflow-y: auto;
+}
+
+.menu_layer.active .side_menu {
+    transform: translateX(0);
+}
+
+.side_menu_header {
+    height: 60px;
+
+    padding: 0 var(--side-padding);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.menu_close_btn {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.menu_close_btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+.side_menu_nav {
+    padding: 20px var(--side-padding);
+}
+
+.side_menu_nav a {
+    min-height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    font-size: 16px;
+    font-weight: var(--font-medium);
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.side_menu_nav svg {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   6. PRODUCT INFO
+======================================== */
+
+.product_section {
+    padding: 20px var(--side-padding) 30px;
+}
+
+.product_img {
+    width: 100%;
+    height: 300px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--image-placeholder);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    border-radius: 16px;
+
+    overflow: hidden;
+}
+
+.product_img span {
+    color: var(--description-color);
+}
+
+.product_info {
+    margin-top: 20px;
+}
+
+.product_title {
+    font-size: 26px;
+    font-weight: var(--font-bold);
+
+    line-height: 1.4;
+}
+
+.product_desc {
+    margin-top: 10px;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    color: var(--description-color);
+}
+
+.product_price {
+    margin-top: 16px;
+
+    font-size: 28px;
+    font-weight: var(--font-bold);
+
+    color: var(--primary-color);
+}
+
+
+/* ========================================
+   7. OPTION SECTION
+======================================== */
+
+.option_section {
+    margin: 0 var(--side-padding);
+
+    padding: 24px 0;
+
+    border-top: 1px solid var(--border-color);
+}
+
+.option_header {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.required_label,
+.optional_label {
+    padding: 4px 8px;
+
+    font-size: 11px;
+    font-weight: var(--font-medium);
+
+    border-radius: 4px;
+}
+
+.required_label {
+    color: var(--primary-color);
+    background-color: var(--selected-bg);
+}
+
+.optional_label {
+    color: var(--subtext-color);
+    background-color: var(--body-bg);
+}
+
+.option_desc {
+    margin-top: 8px;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    color: var(--description-color);
+}
+
+.option_wrap {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-top: 18px;
+}
+
+
+/* ========================================
+   8. OPTION ITEM
+======================================== */
+
+.option_item {
+    width: 100%;
+    min-height: 52px;
+
+    padding: 12px 14px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    background-color: var(--section-bg);
+
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 200ms ease,
+        border-color 200ms ease,
+        color 200ms ease;
+}
+
+
+/* 라디오 및 체크박스 */
+
+.option_item input {
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    accent-color: var(--secondary-color);
+
+    cursor: pointer;
+}
+
+
+/* 옵션 이름 */
+
+.option_name {
+    flex: 1;
+
+    font-size: 14px;
+    font-weight: var(--font-medium);
+}
+
+
+/* 옵션 가격 */
+
+.option_amount {
+    font-size: 14px;
+    font-weight: var(--font-medium);
+
+    white-space: nowrap;
+
+    color: var(--subtext-color);
+}
+
+
+/* 선택된 옵션 */
+
+.option_item:has(input:checked) {
+    background-color: var(--selected-bg);
+
+    border-color: var(--secondary-color);
+}
+
+.option_item:has(input:checked) .option_name,
+.option_item:has(input:checked) .option_amount {
+    color: var(--primary-color);
+}
+
+
+/* ========================================
+   9. QUANTITY
+======================================== */
+
+.quantity_section {
+    margin: 0 var(--side-padding);
+
+    padding: 24px 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-top: 1px solid var(--border-color);
+}
+
+.quantity_control {
+    display: flex;
+    align-items: center;
+
+    height: 44px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+
+    overflow: hidden;
+}
+
+.quantity_control button {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: background-color 200ms ease;
+}
+
+.quantity_control button:active {
+    background-color: var(--body-bg);
+}
+
+.quantity_control button:disabled {
+    color: var(--inactive-color);
+
+    cursor: not-allowed;
+}
+
+.quantity_control svg {
+    width: 20px;
+    height: 20px;
+
+    stroke-width: 2;
+}
+
+#quantity {
+    min-width: 44px;
+
+    font-size: 16px;
+    font-weight: var(--font-semibold);
+
+    text-align: center;
+}
+
+
+/* ========================================
+   10. ORDER SUMMARY
+======================================== */
+
+.summary_section {
+    margin: 0 var(--side-padding);
+
+    padding: 20px;
+
+    background-color: var(--summary-bg);
+
+    border-radius: 12px;
+}
+
+.summary_section h2 {
+    margin-bottom: 20px;
+}
+
+.summary_row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-top: 12px;
+
+    font-size: 14px;
+
+    color: var(--subtext-color);
+}
+
+.selected_options {
+    margin-top: 16px;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: var(--subtext-color);
+
+    overflow-wrap: anywhere;
+}
+
+.summary_total {
+    margin-top: 20px;
+
+    padding-top: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+.summary_total span {
+    font-size: 14px;
+    font-weight: var(--font-semibold);
+}
+
+.summary_total strong {
+    font-size: 22px;
+    font-weight: var(--font-bold);
+
+    color: var(--primary-color);
+}
+
+
+/* ========================================
+   11. BOTTOM ORDER
+======================================== */
+
+.bottom_order {
+    position: fixed;
+
+    bottom: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 100%;
+    max-width: var(--max-width);
+
+    padding: 16px var(--side-padding);
+
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+
+    background-color: var(--section-bg);
+
+    border-top: 1px solid var(--border-color);
+
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+
+    z-index: 30;
+}
+
+.total_wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 14px;
+}
+
+.total_wrap span {
+    font-size: 16px;
+    font-weight: var(--font-semibold);
+}
+
+.total_wrap strong {
+    font-size: 26px;
+    font-weight: var(--font-bold);
+
+    color: var(--primary-color);
+}
+
+.order_btn {
+    width: 100%;
+    height: 56px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    font-size: 18px;
+    font-weight: var(--font-semibold);
+
+    color: var(--white-color);
+    background-color: var(--secondary-color);
+
+    border-radius: 8px;
+
+    transition: background-color 200ms ease;
+}
+
+.order_btn svg {
+    width: 24px;
+    height: 24px;
+
+    stroke-width: 2;
+}
+
+.order_btn:active {
+    background-color: var(--primary-color);
+}
+
+
+/* ========================================
+   12. RESPONSIVE
+======================================== */
+
+@media screen and (max-width: 360px) {
+
+    .product_img {
+        height: 260px;
+    }
+
+    .product_title {
+        font-size: 24px;
+    }
+
+    .option_item {
+        padding: 12px 10px;
+
+        gap: 8px;
+    }
+
+    .option_name,
+    .option_amount {
+        font-size: 13px;
+    }
+
+    .summary_section {
+        padding: 16px;
+    }
+
+    .total_wrap strong {
+        font-size: 24px;
+    }
+
+}
+
+
+/* 모션 감소 설정 대응 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .menu_layer,
+    .menu_overlay,
+    .side_menu,
+    .option_item,
+    .quantity_control button,
+    .order_btn {
+        transition: none;
+    }
+
+}
