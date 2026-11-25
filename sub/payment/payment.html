@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/payment.css">
 <script src="https://unpkg.com/lucide@latest"></script>
-</head>
+<script src="../../js/auth.js"></script><script src="../../js/gift.js"></script></head>
 <body>
 <div class="wrap">
 <header class="header"><a href="../list/list.html" id="back" aria-label="뒤로가기"><i data-lucide="chevron-left"></i></a><h1>주문하기</h1><a href="../../index.html" aria-label="홈"><i data-lucide="house"></i></a></header>
@@ -101,6 +101,7 @@ $('#pay').onclick=async()=>{
     busy=true;update();
     const order={orderId:'TEST-'+Date.now(),store:'입덕볶이 강남해커스점',mode:mode(),items,subtotal:subtotal(),deliveryFee:fee(),coupon:selected,discount:discount(),totalPrice:total(),paymentMethod:method(),request:$('#request').value,address:mode()==='delivery'?$('#address').value:null,phone:mode()==='delivery'?$('#phone').value:null,table:mode()==='store'?$('#table').value:null,deliveryRequest:mode()==='delivery'?$('#delivery_request').value:null,paidAt:new Date().toISOString(),simulation:true};
     try { sessionStorage.setItem('completedOrder',JSON.stringify(order)); } catch { busy=false;update();$('#error').textContent='주문 저장에 실패했습니다.';return; }
+    try { Gift.recordOrder(order); } catch (e) { console.warn('회원 주문 기록 실패',e); }
     $('#processing').showModal();
     await wait(1200);
     $('#spinner').hidden=true;$('#success').hidden=false;$('#status').textContent='모의 결제 완료';$('#status_desc').textContent='완료 화면으로 이동합니다.';
