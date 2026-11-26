@@ -26,7 +26,7 @@ body.menu_open {
     visibility: hidden;
     pointer-events: none;
 
-    transition: visibility 0s linear 0.3s;
+    transition: visibility 0s linear 360ms;
 
     z-index: 100;
 }
@@ -54,7 +54,7 @@ body.menu_open {
 
     opacity: 0;
 
-    transition: opacity 0.3s ease;
+    transition: opacity 360ms ease;
 }
 
 .menu_layer.active .menu_overlay {
@@ -77,7 +77,8 @@ body.menu_open {
 
     transform: translateX(100%);
 
-    transition: transform 0.3s ease;
+    transition: transform 360ms cubic-bezier(0.25, 0.1, 0.25, 1);
+    animation: none;
 
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -225,6 +226,26 @@ body.menu_open {
 .ip-nav-trigger svg {width:24px;height:24px;}
 @media(prefers-reduced-motion:reduce){.menu_layer,.menu_overlay,.side_menu{transition:none}}
 
-[data-member-drawer] .drawer_auth_actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-[data-member-drawer] .drawer_auth_actions a{height:40px;justify-content:center;font-size:14px;white-space:nowrap;border-radius:8px;padding:0;}
-[data-member-drawer] a.drawer_signup{border:1px solid #A62626;color:#A62626;background:#fff;}
+@media(prefers-reduced-motion:reduce){.menu_layer .side_menu,.menu_layer .menu_overlay,.menu_layer{transition:none;}}
+
+/* Keep the drawer inside the app viewport, including during movement. */
+html { overflow-x: clip; overscroll-behavior-x: none; scrollbar-gutter: stable; }
+html:has(body.menu_open) { overflow-y: hidden; overscroll-behavior: none; }
+body.menu_open { overflow: hidden; overscroll-behavior: none; }
+body > .menu_layer {
+    position: fixed; inset: 0; margin-inline: auto;
+    width: 100%; max-width: 393px; height: 100dvh;
+    transform: none; overflow: hidden; overflow: clip;
+    clip-path: inset(0); isolation: isolate; contain: paint;
+    animation: none; overscroll-behavior: none;
+}
+body > .menu_layer > .side_menu {
+    right: 0; left: auto; margin: 0; max-width: 100%;
+    transform: translate3d(100%,0,0); animation: none;
+    transition: transform 360ms ease-in-out;
+    overflow-x: hidden; overscroll-behavior: contain;
+}
+body > .menu_layer.active > .side_menu { transform: translate3d(0,0,0); }
+@media (prefers-reduced-motion: reduce) {
+    body > .menu_layer, body > .menu_layer > .side_menu { transition: none; }
+}

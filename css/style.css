@@ -51,7 +51,7 @@
 
     --order-sub-bg: #F4B400;        /* # 입력 : 전화, 쿠폰 버튼 배경 */
 
-    --order-text-color: #000000;    /* # 입력 : 전화, 쿠폰 글자 및 아이콘 */
+    --order-text-color: #ffffff;    /* # 입력 : 전화, 쿠폰 글자 및 아이콘 */
 
 
     /* ====================
@@ -862,9 +862,9 @@ a:focus-visible {
 .footer {
     padding: 30px var(--side-padding);
 
-    background-color: var(--secondary-color);
+    background-color: #EB525E;
 
-    color: var(--subtext-color);
+    color: #FFFFFF;
 }
 
 .footer_logo {
@@ -974,3 +974,28 @@ a:focus-visible {
 }
 
 
+
+/* STEP 5-2A */
+.footer a,.footer svg {color:#FFFFFF;}
+.header_actions {display:flex;align-items:center;gap:8px;min-width:0;}
+.header_account {display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;min-width:32px;color:#222;}
+.header_account .account_avatar {display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#FFF1D6;color:#A62626;flex-shrink:0;}
+.header_account svg {width:24px;height:24px;}
+.header_account .account_avatar svg {width:18px;height:18px;}
+.header_account .account_name {max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;}
+.active_card {cursor:pointer;}
+.active_card .order_btn::after {content:'';position:absolute;inset:0;border-radius:16px;}
+.active_card:has(.order_btn:focus-visible) {outline:2px solid #222;outline-offset:3px;}
+
+/* Main alignment: shared content grid */
+.wrap .section_1, .wrap .section_3, .wrap .section_4 {width:100%;}
+.wrap .order_wrap, .wrap .menu_wrap {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;}
+.wrap .main_order_btn {min-width:0;padding:0 4px;font-size:clamp(14px,5vw,20px);gap:6px;}
+.wrap .main_order_btn span {min-width:0;white-space:nowrap;}
+.wrap .hashtag_wrap {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;}
+.wrap .section_2 .hashtag_wrap {width:calc(100% - 2 * var(--side-padding));margin-inline:auto;}
+.wrap .hashtag_btn {min-width:0;width:100%;padding:0 6px;}
+.wrap .menu_item_title {min-height:42px;overflow-wrap:anywhere;}
+.wrap .header_inner {gap:8px;}
+.wrap .header_actions {flex-shrink:0;}
+@media(max-width:360px){.wrap .main_order_btn{font-size:16px;gap:4px;}.wrap .main_order_btn svg{width:20px;height:20px;}}

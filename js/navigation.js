@@ -12,13 +12,13 @@
         Auth.menu(); previous = [...document.body.children].filter(e => e !== layer && !['SCRIPT','STYLE','LINK'].includes(e.tagName)).map(e => [e,e.inert]);
         previous.forEach(([e]) => e.inert = true);
         layer.inert = false; layer.classList.add('active'); document.body.classList.add('menu_open');
-        trigger.setAttribute('aria-expanded','true'); panel.scrollTop = 0; closeButton.focus();
+        trigger.setAttribute('aria-expanded','true'); panel.scrollTop = 0; closeButton.focus({preventScroll:true});
     }
     function close() {
         if (!layer.classList.contains('active')) return;
         layer.classList.remove('active'); document.body.classList.remove('menu_open');
         previous.forEach(([e,v]) => e.inert = v); previous = [];
-        trigger.setAttribute('aria-expanded','false'); trigger.focus(); layer.inert = true;
+        trigger.setAttribute('aria-expanded','false'); trigger.focus({preventScroll:true}); layer.inert = true;
     }
     trigger.addEventListener('click',open); closeButton.addEventListener('click',close);
     layer.querySelector('.menu_overlay').addEventListener('click',close);
@@ -29,8 +29,8 @@
         if(e.key === 'Tab'){
             const nodes = [...panel.querySelectorAll('button:not([disabled]),a[href]')];
             const first=nodes[0],last=nodes[nodes.length-1];
-            if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
-            else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
+            if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus({preventScroll:true});}
+            else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus({preventScroll:true});}
         }
     });
     window.addEventListener('pageshow',close);

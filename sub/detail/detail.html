@@ -20,7 +20,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 <link rel="stylesheet" href="../../css/common.css">
 <link rel="stylesheet" href="../../css/navigation.css">
-</head>
+<link rel="stylesheet" href="../../css/cart-common.css"><script src="../../js/cart.js"></script></head>
 
 <body>
 
@@ -38,9 +38,9 @@
                 <img src="../../img/logo.png" alt="입덕볶이">
             </a>
 
-            <button type="button" class="menu_btn ip-nav-trigger" aria-label="메뉴 열기" aria-expanded="false">
+            <div class="ip-cart-actions"><a class="ip-cart-link" href="../cart/cart.html" aria-label="장바구니"><i data-lucide="shopping-cart"></i><span class="ip-cart-badge" hidden></span></a><button type="button" class="menu_btn ip-nav-trigger" aria-label="메뉴 열기" aria-expanded="false">
                 <i data-lucide="menu"></i>
-            </button>
+            </button></div>
 
         </header>
 
@@ -305,10 +305,10 @@
 
         const spicyData = [
 
-            { name: '순한맛', price: 0 },
-            { name: '보통맛', price: 0 },
-            { name: '매운맛', price: 0 },
-            { name: '아주 매운맛', price: 0 }
+            { name: '순한맛', desc: '1단계 · 매운맛이 거의 없음', price: 0 },
+            { name: '보통맛', desc: '2단계 · 신라면 정도', price: 0 },
+            { name: '매운맛', desc: '3단계 · 불닭볶음면 정도', price: 0 },
+            { name: '아주 매운맛', desc: '4단계 · 불닭볶음면 이상', price: 0 }
 
         ];
 
@@ -319,13 +319,13 @@
 
         const toppingData = [
 
-            { name: '모짜렐라 치즈', price: 2000 },
-            { name: '계란 추가', price: 1000 },
-            { name: '떡 추가', price: 1000 },
-            { name: '어묵 추가', price: 1500 },
-            { name: '비엔나 소시지', price: 2000 },
-            { name: '라면사리', price: 1500 },
-            { name: '중국 당면', price: 2000 }
+            { name: '모짜렐라 치즈', amount: '50g', price: 2000 },
+            { name: '계란 추가', amount: '1개', price: 1000 },
+            { name: '떡 추가', amount: '100g', price: 1000 },
+            { name: '어묵 추가', amount: '3장', price: 1500 },
+            { name: '비엔나 소시지', amount: '5개', price: 2000 },
+            { name: '라면사리', amount: '1봉', price: 1500 },
+            { name: '중국 당면', amount: '100g (불린 상태)', price: 2000 }
 
         ];
 
@@ -349,6 +349,7 @@
         let selectedSpicy = product.spicy ? 1 : null;
 
         const selectedToppings = new Set();
+const editId=params.get('edit');const editing=Cart.get().find(i=>i.id===editId&&i.menuId===menuId);if(editing){quantity=editing.quantity;if(product.spicy){const n=spicyData.findIndex(o=>o.name===editing.spicy?.name);if(n>=0)selectedSpicy=n}toppingData.forEach((o,i)=>{if(editing.toppings?.some(t=>t.name===o.name))selectedToppings.add(i)})}
 
 
         /* ========================================
@@ -421,7 +422,7 @@
                         ${index === selectedSpicy ? 'checked' : ''}
                     >
 
-                    <span class="option_name">${item.name}</span>
+                    <span class="option_name">${item.name}<small class="option_meta">${item.desc || item.amount || ""}</small></span>
 
                     <span class="option_amount">
                         +${formatPrice(item.price)}
@@ -465,9 +466,9 @@
                 option.className = 'option_item';
 
                 option.innerHTML = `
-                    <input type="checkbox" value="${index}">
+                    <input type="checkbox" value="${index}" ${selectedToppings.has(index)?"checked":""}>
 
-                    <span class="option_name">${item.name}</span>
+                    <span class="option_name">${item.name}<small class="option_meta">${item.desc || item.amount || ""}</small></span>
 
                     <span class="option_amount">
                         +${formatPrice(item.price)}
@@ -636,8 +637,9 @@
 
         document.querySelector('#order_btn').addEventListener(
             'click',
-            function () {
-
+            async function () {
+                if(this.disabled)return;
+                this.disabled=true;
                 const optionPrice = getOptionPrice();
 
                 const orderData = {
@@ -671,19 +673,22 @@
 
                 try {
 
-                    sessionStorage.setItem(
-                        'orderData',
-                        JSON.stringify(orderData)
-                    );
-
-                    window.location.href =
-                        '../payment/payment.html';
+                    Cart.add(orderData,editing?.id);
+                    await Cart.animate(this);
+                    const notice=document.createElement('div');
+                    notice.className='ip-cart-notice';
+                    notice.setAttribute('role','status');
+                    notice.textContent=editing?'옵션을 변경했습니다.':'장바구니에 담았습니다.';
+                    document.body.append(notice);
+                    await new Promise(resolve=>setTimeout(resolve,700));
+                    location.href=editing?'../cart/cart.html':'../list/list.html#'+product.category;
+                    return;
 
                 } catch (error) {
 
-                    alert('주문 정보를 저장하지 못했습니다. 다시 시도해 주세요.');
+                    window.IPUI?.toast(error.message || '장바구니 저장에 실패했습니다.');
 
-                }
+                } finally {if(!document.querySelector('.ip-cart-notice'))this.disabled=false;}
 
             }
         );
@@ -693,7 +698,9 @@
            13. 초기 실행
         ======================================== */
 
+        window.addEventListener('pageshow',()=>{document.querySelector('.ip-cart-notice')?.remove();document.querySelector('#order_btn').disabled=false;});
         updatePrice();
+        if(editing)document.querySelector('#order_btn').textContent='옵션 변경 완료';
 
         if (window.lucide) {
 

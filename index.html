@@ -21,7 +21,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="icon" type="image/png" href="img/logo.png">
 <link rel="stylesheet" href="css/navigation.css">
-</head>
+<link rel="stylesheet" href="css/cart-common.css"><script src="js/cart.js"></script></head>
 
 <body>
 
@@ -37,6 +37,8 @@
                     <span>LOGO</span>
                 </a>
 
+                <div class="header_actions">
+                <a class="header_account" id="header_account" href="sub/login/login.html" aria-label="로그인"><i data-lucide="user-round"></i></a>
                 <button
                     type="button"
                     class="menu_btn ip-nav-trigger"
@@ -46,6 +48,7 @@
                 >
                     <i data-lucide="menu"></i>
                 </button>
+                </div>
 
             </div>
 
@@ -692,6 +695,13 @@ const recommendData = [
 
         let touchStartX = 0;
         let touchStartY = 0;
+        let suppressCardClickUntil = 0;
+        recommendSlider.addEventListener("click", event => {
+            const card = event.target.closest(".active_card");
+            if (!card) return;
+            if (moving || Date.now() < suppressCardClickUntil) { event.preventDefault(); return; }
+            if (!event.target.closest(".order_btn")) location.href = card.querySelector(".order_btn").href;
+        });
 
         recommendSlider.addEventListener(
             'touchstart',
@@ -725,6 +735,7 @@ const recommendData = [
                     Math.abs(distanceX) > Math.abs(distanceY)
                 ) {
 
+                    suppressCardClickUntil = Date.now() + 500;
                     if (distanceX > 0) {
                         moveSlide(1);
                     } else {

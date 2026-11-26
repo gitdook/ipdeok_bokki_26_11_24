@@ -655,3 +655,7 @@ h2 {
     }
 
 }
+
+.option_meta{display:block;font-size:12px;font-weight:400;color:#666;margin-top:4px;line-height:1.5}.option_name{min-width:0;flex:1}.option_amount{white-space:nowrap}.header .logo{position:absolute;left:50%;transform:translateX(-50%);width:90px}
+
+.ip-cart-notice{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:100000;max-width:calc(100% - 40px);width:max-content;box-sizing:border-box;padding:16px 24px;border-radius:12px;background:#333;color:#fff;font-size:14px;font-weight:500;text-align:center;box-shadow:0 4px 16px #0003;pointer-events:none;}

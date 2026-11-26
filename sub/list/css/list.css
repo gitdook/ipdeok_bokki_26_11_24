@@ -451,3 +451,9 @@ a:focus-visible {
     }
 
 }
+
+/* STEP 5-2A */
+.header_inner {position:relative;justify-content:flex-end;}
+.header_inner .logo {position:absolute;left:50%;transform:translateX(-50%);}
+.tteokbokki_section .category_title,.sundae_section .category_title,.twigim_section .category_title {color:#333333;border-bottom:1px solid #E5E5E5;}
+.menu_desc {line-height:18px;height:36px;min-height:36px;max-height:36px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;}

@@ -7,49 +7,48 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/payment.css">
 <script src="https://unpkg.com/lucide@latest"></script>
-<link rel="stylesheet" href="../../css/common.css"><script src="../../js/common.js"></script><script src="../../js/auth.js"></script><script src="../../js/gift.js"></script></head>
+<link rel="stylesheet" href="../../css/common.css"><script src="../../js/common.js"></script><script src="../../js/auth.js"></script><script src="../../js/gift.js"></script><script src="../../js/cart.js"></script><style>
+.coupon_section .benefit_group{padding:16px 0;border-bottom:1px solid #eee;margin:0}.coupon_section .benefit_group:last-child{border:0;padding-bottom:0}.coupon_section h3,.coupon_section summary,.coupon_section label[for]{font-size:14px;font-weight:600;margin:0 0 10px}.coupon_section summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none;margin:0}.coupon_section summary::-webkit-details-marker{display:none}.coupon_section summary::after{content:'⌄';font-size:18px;margin-left:auto}.coupon_section details[open] summary::after{content:'⌃'}.coupon_counts{display:flex;gap:8px;font-size:12px;color:#838383;margin-left:auto}.coupon_counts strong{color:#A62626}.coupon_section .applied_row,.coupon_section .code_row{display:flex;align-items:center;gap:8px}.coupon_section .coupon_card{flex:1;min-width:0;margin:0;padding:12px;font-size:14px;overflow-wrap:anywhere}.coupon_section .outline{flex:none;min-height:44px;padding:0 12px;font-size:13px}.coupon_section .code_row input{flex:1;min-width:0;width:100%;height:44px;border:1px solid #ddd;border-radius:8px;padding:0 10px;font:inherit;font-size:13px}.coupon_section #coupon_list,.coupon_section #voucher_list{margin-top:12px}.coupon_section .coupon_option{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #ddd;border-radius:8px;margin:8px 0;font-size:13px}.coupon_section .coupon_option:has(input:checked){border-color:#A62626;background:#fff0f0}.coupon_section .coupon_option:has(input:disabled){background:#f5f5f5;color:#838383}.coupon_section .coupon_option span{min-width:0;overflow-wrap:anywhere}.coupon_section #benefit_error:empty{display:none}.coupon_section #benefit_error,.coupon_section .benefit_group>.muted{font-size:12px;margin:8px 0 0}.coupon_section label[for]{display:block}
+.pay_method_wrap{position:relative}.pay_method_wrap #pay_gift_link{position:absolute;top:12px;right:12px;width:auto;min-height:28px;height:28px;padding:0 9px;margin:0;font-size:12px;color:#A62626;z-index:1;display:flex;align-items:center;gap:4px}.pay_method_wrap #pay_gift_link[hidden]{display:none}.pay_method_wrap #pay_gift_link svg{width:13px;height:13px}.pay_choice_title{padding-right:72px}.pay_choice_title small{display:block;margin-top:3px}.pay_choice_title small[hidden]{display:none}.methods .pay_choice{align-items:flex-start;padding:14px 12px}.pay_choice input{margin-top:2px}.pay_choice_body{flex:1;min-width:0;display:grid;gap:8px}.pay_choice_title{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:600;color:#A62626}.pay_choice_title small{font-size:11px;font-weight:500}.pay_summary{display:grid;gap:6px;font-size:12px;color:#555}.pay_summary strong{font-size:16px;color:#A62626}.pay_summary .row{gap:4px}.pay_summary button{border:0;background:none;color:#A62626;font-size:12px;text-decoration:underline;padding:4px 0;text-align:left}.pay_summary p{font-size:12px;color:#666}.pay_code_row{display:flex;gap:8px;margin-top:8px}.pay_code_row[hidden]{display:none}.pay_code_row input{flex:1;min-width:0;height:44px;border:1px solid #ddd;border-radius:8px;padding:0 10px;font:inherit;font-size:13px}.pay_code_row button{flex:none;padding:0 12px}.pay_summary[hidden]{display:none}.pay_choice_title small{white-space:nowrap}#pay_error:empty{display:none}#pay_voucher_details{margin:0;padding:0 12px 12px 42px;border:0;background:transparent;font-size:12px;color:#555;min-width:0;overflow-wrap:anywhere}#pay_voucher_details[hidden]{display:none}#pay_voucher_details summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;padding:8px 0 0}#pay_voucher_details summary::-webkit-details-marker{display:none}#pay_voucher_count{margin-left:auto;color:#A62626;font-weight:600}#pay_voucher_details summary::after{content:'⌄'}#pay_voucher_details[open] summary::after{content:'⌃'}#pay_voucher_items .voucher_preview{padding:10px 0;border-top:1px solid #eee;margin-top:8px;display:grid;gap:4px}#pay_voucher_items strong{color:#A62626}#pay_voucher_items p{margin:8px 0 0}.methods .pay_method_wrap{border:1px solid var(--border);border-radius:8px;min-width:0;overflow:visible}.methods .pay_method_wrap:has(input:checked){border-color:var(--primary);background:#fff4f4}.methods .pay_method_wrap .pay_choice,.methods .pay_method_wrap .pay_choice:has(input:checked){border:0;background:transparent;border-radius:0}.pay_method_wrap:has(#pay_voucher_details:not([hidden])) .pay_choice{padding-bottom:4px}#pay_voucher_details summary{padding:4px 0;min-height:28px}#pay_voucher_details summary>span:first-child{min-width:0}#pay_voucher_count{white-space:nowrap;flex-shrink:0}#pay_voucher_items{min-width:0} </style></head>
 <body>
 <div class="wrap">
-<header class="header"><a href="../list/list.html" id="back" aria-label="뒤로가기"><i data-lucide="chevron-left"></i></a><h1>주문하기</h1><a href="../../index.html" aria-label="홈"><i data-lucide="house"></i></a></header>
+<header class="header"><a href="../cart/cart.html" id="back" aria-label="뒤로가기"><i data-lucide="chevron-left"></i></a><h1>주문하기</h1><a href="../../index.html" aria-label="홈"><i data-lucide="house"></i></a></header>
 <main>
 <section class="orders">
 <div class="store"><i data-lucide="bike" id="mode_icon"></i><strong>입덕볶이</strong> 강남해커스점 · <span id="mode_text">배달이용</span></div>
-<div id="guest_offer" class="member_offer" hidden><strong>첫 주문 2,000원 할인</strong><p>15,000원 이상 · 신규 회원 테스트 혜택</p><button type="button" id="member_login">로그인하고 혜택 받기</button><small>로그인 없이도 주문할 수 있어요.</small></div><h2>주문 내역 <span id="count" class="count">0</span></h2>
+<h2>주문 내역 <span id="count" class="count">0</span></h2>
 <div id="items"></div>
-<a class="outline more" href="../list/list.html">+ 메뉴 더 담기</a>
+<a class="outline more" id="cart_action" href="../cart/cart.html">장바구니 수정</a>
 </section>
 <section><h2>이용 정보</h2><div class="choices"><label><input type="radio" name="mode" value="delivery" checked> 배달이용</label><label><input type="radio" name="mode" value="store"> 매장이용</label></div>
 <div id="delivery_info"><label class="field">배달 주소<input id="address" placeholder="주소 및 상세주소 입력" autocomplete="street-address"></label><label class="field">연락처<input id="phone" type="tel" placeholder="010-0000-0000" autocomplete="tel"></label></div>
 <div id="store_info" hidden><label class="field">테이블 번호<input id="table" placeholder="테이블 번호 입력"></label></div></section>
 <section><h2>요청사항</h2><label class="field">매장 요청사항<textarea id="request" maxlength="100" rows="3" placeholder="매장에 전달할 요청사항을 입력해 주세요."></textarea></label><p class="counter" id="counter">0/100</p><label class="field" id="delivery_request_field">배달 요청사항<select id="delivery_request"><option>문 앞에 놓아주세요</option><option>직접 받을게요</option><option>도착하면 전화해 주세요</option></select></label></section>
-<section><div class="row"><h2>할인 쿠폰</h2><span class="red" id="owned">보유 쿠폰 2장</span></div><div id="coupon_card" class="coupon_card"></div><div class="choices"><button class="outline" id="cancel_coupon">적용 취소</button><button class="outline" id="change_coupon">쿠폰 선택</button></div></section>
-<section><h2>결제 수단</h2><div class="methods"><label><input type="radio" name="method" value="신용·체크카드" checked><i data-lucide="credit-card"></i>신용·체크카드</label><label><input type="radio" name="method" value="카카오페이">카카오페이</label><label><input type="radio" name="method" value="네이버페이">네이버페이</label><label><input type="radio" name="method" value="토스페이">토스페이</label></div></section>
-<section><h2>결제 금액</h2><div class="row line"><span>총 주문 금액</span><span id="subtotal"></span></div><div class="row line"><span>배달비</span><span id="fee"></span></div><div class="row line"><span>쿠폰 할인</span><span id="discount" class="red"></span></div><div class="row total"><strong>최종 결제 금액</strong><strong id="total"></strong></div><label class="agree"><input type="checkbox" id="agree"> 주문 내용을 확인했으며 모의 결제에 동의합니다.</label><p class="muted">실제 금액이 청구되지 않는 테스트 화면입니다.</p></section>
+<section class="coupon_section"><h2>쿠폰 및 교환권</h2>
+<div class="benefit_group"><h3>적용 쿠폰</h3><div class="applied_row"><div id="coupon_card" class="coupon_card" aria-live="polite"></div><button class="outline" id="cancel_coupon">취소</button></div></div>
+<details class="benefit_group owned_coupons"><summary><span>보유 쿠폰</span><span class="coupon_counts"><span id="coupon_count"></span><strong id="available_count"></strong></span></summary><div id="coupon_list"></div></details>
+<details class="benefit_group" id="owned_vouchers"><summary>보유 메뉴 교환권</summary><div id="voucher_list"></div></details>
+<div class="benefit_group"><label for="benefit_code">쿠폰 번호 입력</label><div class="code_row"><input id="benefit_code" placeholder="교환권·바우처·쿠폰 번호" autocomplete="off"><button class="outline" id="apply_coupon">적용</button></div><p id="benefit_error" class="red" role="alert"></p><p class="muted">쿠폰 및 교환권은 한 주문에 하나만 적용됩니다.</p></div></section>
+<section><h2>결제 수단</h2><div class="methods"><div class="pay_method_wrap"><label class="pay_choice"><input type="radio" name="method" value="입덕 PAY"><span class="pay_choice_body"><span class="pay_choice_title"><span>입덕 PAY<small id="pay_recommend" hidden>결제금액 5% 적립</small></span></span><span id="pay_summary" class="pay_summary" hidden><span class="row"><span>보유 페이머니</span><strong id="pay_summary_balance"></strong></span></span></span></label><details id="pay_voucher_details" hidden><summary><span>사용 가능 바우처</span><span id="pay_voucher_count"></span></summary><div id="pay_voucher_items"></div></details><button type="button" id="pay_gift_link" class="outline" hidden><i data-lucide="gift"></i>선물함</button></div><label><input type="radio" name="method" value="신용·체크카드" checked><i data-lucide="credit-card"></i>신용·체크카드</label><label><input type="radio" name="method" value="카카오페이">카카오페이</label><label><input type="radio" name="method" value="네이버페이">네이버페이</label><label><input type="radio" name="method" value="토스페이">토스페이</label></div><div id="pay_panel" hidden><p id="pay_error" class="red" role="alert"></p></div></section>
+<section><h2>결제 금액</h2><div class="row line"><span>총 주문 금액</span><span id="subtotal"></span></div><div class="row line"><span>배달비</span><span id="fee"></span></div><div class="row line"><span>혜택 할인</span><span id="discount" class="red"></span></div><p id="pay_credit" class="muted" hidden></p><div class="row total"><strong>최종 결제 금액</strong><strong id="total"></strong></div><label class="agree"><input type="checkbox" id="agree"> 주문 내용을 확인했으며 모의 결제에 동의합니다.</label><p class="muted">실제 금액이 청구되지 않는 테스트 화면입니다.</p></section>
 </main>
 <footer class="bottom"><button id="pay" disabled>결제하기</button><p id="error" role="alert"></p></footer>
 </div>
-<dialog id="coupon_dialog"><div class="row"><h2>보유 쿠폰</h2><button id="close_coupon" aria-label="닫기">✕</button></div><div id="coupon_list"></div><button class="primary" id="apply_coupon">쿠폰 적용하기</button></dialog>
 <dialog id="processing" aria-labelledby="status"><div class="processing_body"><div id="spinner" class="spinner"></div><div id="success" class="success" hidden><i data-lucide="check"></i></div><h2 id="status" aria-live="polite">결제 처리 중</h2><p id="status_desc">잠시만 기다려 주세요.</p></div></dialog>
 <script>
 const $ = s => document.querySelector(s);
 const won = n => n.toLocaleString('ko-KR') + '원';
 const read = key => { try { return JSON.parse(sessionStorage.getItem(key)); } catch { return null; } };
-// 기존 상세페이지의 orderData와 호환. 장바구니는 paymentCart에 누적.
-let items = read('paymentCart');
-if (!Array.isArray(items)) items = [];
-const incoming = read('orderData');
-if (incoming && incoming.menuId && Number.isFinite(incoming.basePrice)) {
-    items.push(incoming);
-    try { sessionStorage.setItem('paymentCart', JSON.stringify(items)); sessionStorage.removeItem('orderData'); } catch { /* 현재 화면에서는 유지 */ }
-}
+Cart.get();
+let items=read('paymentCart');if(!Array.isArray(items))items=[];
+const validIds=new Set(Cart.get().map(i=>i.id));items=items.filter(i=>validIds.has(i.id));
 const member=!!Auth.user();
-const coupons = (member ? [{id:'welcome',name:'첫 주문 할인 쿠폰',amount:2000,min:15000},{id:'member',name:'입덕 회원 할인 쿠폰',amount:1000,min:10000}] : []).filter(c=>!Gift.account().orders.some(o=>o.coupon?.id===c.id));
 let selected = null;
 const draft=read('checkoutDraft');
-if(draft){for(const id of ['address','phone','table','request','delivery_request']) if(typeof draft[id]==='string') $('#'+id).value=draft[id]; for(const name of ['mode','method']) document.querySelectorAll('input[name="'+name+'"]').forEach(el=>el.checked=el.value===draft[name]); $('#counter').textContent=$('#request').value.length+'/100'; sessionStorage.removeItem('checkoutDraft');}
-$('#guest_offer').hidden=member; $('#owned').textContent=member?'보유 쿠폰 '+coupons.length+'장':'회원 전용';
-function loginCheckout(){const d={mode:mode(),method:method()};for(const id of ['address','phone','table','request','delivery_request'])d[id]=$('#'+id).value;sessionStorage.setItem('checkoutDraft',JSON.stringify(d));Auth.open('checkout');}
-$('#member_login').onclick=loginCheckout;
+if(draft){selected=draft.selected||null;$('#agree').checked=!!draft.agree;for(const id of ['address','phone','table','request','delivery_request']) if(typeof draft[id]==='string') $('#'+id).value=draft[id]; for(const name of ['mode','method']) document.querySelectorAll('input[name="'+name+'"]').forEach(el=>el.checked=el.value===draft[name]); $('#counter').textContent=$('#request').value.length+'/100'; sessionStorage.removeItem('checkoutDraft');}
+
+if(!$('input[name="method"]:checked'))$('input[name="method"][value="신용·체크카드"]').checked=true;
+if(!$('input[name="mode"]:checked'))$('input[name="mode"]').checked=true;
 let busy = false;
 const mode = () => $('input[name="mode"]:checked').value;
 const method = () => $('input[name="method"]:checked').value;
@@ -57,65 +56,75 @@ const options = item => [...(item.spicy ? [item.spicy] : []), ...(item.toppings 
 const itemTotal = item => (item.basePrice + options(item).reduce((s,o)=>s+o.price,0))*item.quantity;
 const subtotal = () => items.reduce((s,i)=>s+itemTotal(i),0);
 const fee = () => mode()==='delivery' && items.length ? 3000 : 0;
-const discount = () => selected && subtotal()>=selected.min ? selected.amount : 0;
+const quote = () => Gift.quote(selected,items,fee());
+const discount = () => quote().discount;
 const total = () => subtotal()+fee()-discount();
 function node(tag,cls,text){ const el=document.createElement(tag); if(cls)el.className=cls; if(text!==undefined)el.textContent=text; return el; }
 function renderItems(){
     $('#items').replaceChildren();
     $('#count').textContent=items.length;
+    $('#cart_action').textContent=items.length?'장바구니 수정':'장바구니 담기';
+    $('#cart_action').href=items.length?'../cart/cart.html':'../list/list.html';
     if(!items.length) $('#items').append(node('p','muted','담긴 메뉴가 없습니다. 메뉴를 선택해 주세요.'));
     items.forEach((item,index)=>{
         const card=node('article','item'); const head=node('div','item_head');
         const img=node('img','item_img'); img.src=item.image; img.alt=item.title; img.onerror=()=>{img.removeAttribute('src');};
         const info=node('div','item_info'); info.append(node('h3','',item.title),node('strong','',won(itemTotal(item))));
         const side=node('div','item_side'); side.append(node('span','qty',item.quantity+'개'));
-        const remove=node('button','remove','삭제'); remove.type='button'; remove.onclick=()=>{items.splice(index,1);sessionStorage.setItem('paymentCart',JSON.stringify(items));renderItems();update();}; side.append(remove);
+        
         head.append(img,info,side); card.append(head);
         const detail=node('div','item_detail');
-        [[item.title,item.basePrice],...options(item).map(o=>[o.name,o.price])].forEach(([name,price])=>{const row=node('div','row');row.append(node('span','',name),node('span','',won(price*item.quantity)));detail.append(row);});
+        [[item.title,item.basePrice],...options(item).map(o=>[o.name+(o.amount?" · "+o.amount:""),o.price])].forEach(([name,price])=>{const row=node('div','row');row.append(node('span','',name),node('span','',won(price*item.quantity)));detail.append(row);});
         card.append(detail); $('#items').append(card);
     });
 }
 function update(){
-    if(selected && subtotal()<selected.min) selected=null;
+    try{quote()}catch(e){selected=null;$('#error').textContent=e.message;}
     const delivery=mode()==='delivery';
     $('#mode_text').textContent=delivery?'배달이용':'매장이용';
     $('#delivery_info').hidden=!delivery; $('#store_info').hidden=delivery; $('#delivery_request_field').hidden=!delivery;
-    $('#coupon_card').textContent=!member?'로그인하면 할인 쿠폰을 이용할 수 있어요.':selected?selected.name+' · '+won(selected.amount)+' 할인':'적용된 쿠폰이 없습니다.';
-    $('#cancel_coupon').disabled=!selected; $('#change_coupon').textContent=!member?'로그인':selected?'쿠폰 변경':'쿠폰 선택';
+    $('#coupon_card').textContent=selected?quote().name+' · '+won(discount())+' 할인':'적용된 혜택이 없습니다.';
+    $('#cancel_coupon').hidden=!selected; $('#cancel_coupon').disabled=!selected; renderCoupons(); renderVouchers(); renderPay();
+    $('#pay_credit').hidden=!quote().credit;$('#pay_credit').textContent='입덕 PAY 적립 예정 '+won(quote().credit);
     $('#subtotal').textContent=won(subtotal()); $('#fee').textContent=won(fee()); $('#discount').textContent='-'+won(discount()); $('#total').textContent=won(total());
-    $('#pay').textContent=won(total())+' 결제하기'; $('#pay').disabled=busy||!items.length||!$('#agree').checked;
+    $('#pay').textContent=total()?won(total())+' 결제하기':'주문 완료하기'; $('#pay').disabled=busy||!items.length||!$('#agree').checked||(method()==='입덕 PAY'&&!member);
 }
-$('#change_coupon').onclick=()=>{if(!member){loginCheckout();return;}
-    $('#coupon_list').replaceChildren();
-    coupons.forEach(c=>{const label=node('label','coupon_option');const radio=node('input');radio.type='radio';radio.name='coupon';radio.value=c.id;radio.disabled=subtotal()<c.min;radio.checked=selected?.id===c.id;const info=node('div');info.append(node('strong','red',won(c.amount)+' 할인'),node('p','',c.name),node('small','muted',won(c.min)+' 이상 주문 시 사용 가능'));label.append(radio,info);$('#coupon_list').append(label);});
-    $('#coupon_dialog').showModal();
-};
-$('#close_coupon').onclick=()=>$('#coupon_dialog').close();
-$('#apply_coupon').onclick=()=>{const radio=$('input[name="coupon"]:checked');if(!radio)return;selected=coupons.find(c=>c.id===radio.value);$('#coupon_dialog').close();update();};
-$('#cancel_coupon').onclick=()=>{selected=null;update();};
+function renderCoupons(){const list=Gift.coupons();$('#coupon_count').textContent='보유 '+list.length+'장';$('#available_count').textContent='사용 가능 '+list.filter(c=>items.length&&subtotal()>=c.min).length+'장';$('#coupon_list').replaceChildren();if(!list.length)$('#coupon_list').append(node('p','muted','보유 쿠폰이 없습니다.'));list.forEach(c=>{const label=node('label','coupon_option');const r=node('input');r.type='radio';r.name='coupon';r.disabled=!items.length||subtotal()<c.min;r.checked=selected?.kind==='coupon'&&(c.code?selected.code===c.code:selected.id===c.id);r.onchange=()=>applyCoupon(c.code?{kind:'coupon',code:c.code}:{kind:'coupon',id:c.id});label.append(r,node('span','',c.name+' · '+won(c.amount)+' 할인 / '+won(c.min)+' 이상'+(r.disabled?' (사용 불가)':'')));$('#coupon_list').append(label);});}
+function applyCoupon(b){try{Gift.quote(b,items,fee());selected=b;$('#benefit_error').textContent='';update();}catch(e){$('#benefit_error').textContent=e.message;renderCoupons();}}
+$('#apply_coupon').onclick=()=>{const code=$('#benefit_code').value.trim().toUpperCase();const g=Gift.all().find(x=>x.code===code);if(g?.type==='money'){$('#benefit_error').textContent='금액권은 선물함에서 등록해 주세요.';return;}applyCoupon({kind:g?.type==='menu'?'gift':'coupon',code});};
+$('#cancel_coupon').onclick=()=>{selected=null;$('#benefit_error').textContent='';update();};
+$('#benefit_code').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#apply_coupon').click();}});
+function availableVouchers(){return member&&items.length?Gift.account().vouchers.filter(v=>{try{Gift.quote({kind:'gift',code:v.code},items,fee());return true}catch{return false}}):[];}
+$('#pay_gift_link').onclick=()=>{if(busy||!member)return;const d={mode:mode(),method:method(),selected,agree:$('#agree').checked};for(const id of ['address','phone','table','request','delivery_request'])d[id]=$('#'+id).value;sessionStorage.setItem('checkoutDraft',JSON.stringify(d));location.href='../gift_box/gift_box.html?from=payment';};
+function renderPay(){const active=method()==='입덕 PAY';const balance=member?Gift.account().balance:0;const vouchers=availableVouchers();$('#pay_summary').hidden=!member;$('#pay_recommend').hidden=!member;$('#pay_summary_balance').textContent=won(balance);$('#pay_voucher_count').textContent=vouchers.length?vouchers.length+'장':'없음';$('#pay_voucher_details').hidden=!member;const preview=$('#pay_voucher_items');preview.replaceChildren();if(!vouchers.length)preview.append(node('p','muted','현재 주문에 사용 가능한 바우처가 없습니다.'));vouchers.forEach(v=>{const q=Gift.quote({kind:'gift',code:v.code},items,fee());const row=node('div','voucher_preview');row.append(node('span','',v.name),node('strong','',won(q.discount)+' 할인'),node('span','muted',selected?.kind==='gift'&&selected.code===v.code?'적용 중':selected?'사용 가능 · 기존 혜택과 중복 불가':'사용 가능 · 쿠폰 영역에서 적용'));preview.append(row);});$('#pay_gift_link').hidden=!member;$('#pay_panel').hidden=!active;if(!member)$('#pay_error').textContent='입덕 PAY는 회원 전용입니다.';}
+function renderVouchers(){const box=$('#voucher_list');box.replaceChildren();const list=member?Gift.account().vouchers:[];$('#owned_vouchers').hidden=!list.length;if(!list.length)box.append(node('p','muted',member?'보유 메뉴 교환권이 없습니다.':'메뉴 교환권은 회원 전용입니다.'));list.forEach(v=>{const b={kind:'gift',code:v.code};let reason='';try{Gift.quote(b,items,fee())}catch(e){reason=e.message}const label=node('label','coupon_option'),r=node('input');r.type='radio';r.name='coupon';r.disabled=!!reason;r.checked=selected?.kind==='gift'&&selected.code===v.code;r.onchange=()=>applyCoupon(b);label.append(r,node('span','',v.name+(reason?' · '+reason:'')));box.append(label);});}
+document.querySelectorAll('input[name="method"]').forEach(e=>e.onchange=()=>{update();});
 $('#request').oninput=()=>$('#counter').textContent=$('#request').value.length+'/100';
 document.querySelectorAll('input[name="mode"], #agree').forEach(el=>el.addEventListener('change',update));
-$('#back').onclick=e=>{if(document.referrer && new URL(document.referrer).origin===location.origin){e.preventDefault();history.back();}};
 $('#processing').addEventListener('cancel',e=>e.preventDefault());
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 $('#pay').onclick=async()=>{
-    if(busy||!items.length||!$('#agree').checked)return;
+    if(busy||!items.length||!$('#agree').checked)return; if(method()==='입덕 PAY'&&!member)return;
     $('#error').textContent='';
     if(mode()==='delivery' && (!$('#address').value.trim()||!$('#phone').value.trim())){ $('#error').textContent='배달 주소와 연락처를 입력해 주세요.';$('#delivery_info').scrollIntoView({block:'center'});return; }
     if(mode()==='store'&&!$('#table').value.trim()){ $('#error').textContent='테이블 번호를 입력해 주세요.';$('#table').focus();return; }
-    busy=true;update();
-    const order={orderId:'TEST-'+Date.now(),store:'입덕볶이 강남해커스점',mode:mode(),items,subtotal:subtotal(),deliveryFee:fee(),coupon:selected,discount:discount(),totalPrice:total(),paymentMethod:method(),request:$('#request').value,address:mode()==='delivery'?$('#address').value:null,phone:mode()==='delivery'?$('#phone').value:null,table:mode()==='store'?$('#table').value:null,deliveryRequest:mode()==='delivery'?$('#delivery_request').value:null,paidAt:new Date().toISOString(),simulation:true,memberOrder:member};
+    try{quote()}catch(e){$('#error').textContent=e.message;return;}busy=true;update();
+    const autoCharge=method()==='입덕 PAY'?Math.max(0,total()-Gift.account().balance):0;
+    const snapshot=JSON.stringify([method(),mode(),total(),selected]);
+    if(autoCharge){const ok=await IPUI.modal({title:'페이머니 자동 충전',message:won(autoCharge)+' 부족합니다. 부족한 금액을 모의 충전하고 결제할까요? 실제 청구는 없습니다.',cancel:true,confirmText:'충전 후 결제'});if(!ok||snapshot!==JSON.stringify([method(),mode(),total(),selected])||!$('#agree').checked){busy=false;update();return;}}
+
+    const order={orderId:'TEST-'+Date.now(),store:'입덕볶이 강남해커스점',mode:mode(),items,subtotal:subtotal(),deliveryFee:fee(),coupon:selected?.kind==='coupon'?{...selected,name:quote().name}:null,gift:selected?.kind==='gift'?{...selected,name:quote().name}:null,payCredit:quote().credit,autoCharge,payReward:method()==='입덕 PAY'?Math.floor(total()*5/100):0,discount:discount(),totalPrice:total(),paymentMethod:method()==='입덕 PAY'?'입덕 PAY':total()?method():'추가 결제 없음',request:$('#request').value,address:mode()==='delivery'?$('#address').value:null,phone:mode()==='delivery'?$('#phone').value:null,table:mode()==='store'?$('#table').value:null,deliveryRequest:mode()==='delivery'?$('#delivery_request').value:null,paidAt:new Date().toISOString(),simulation:true,memberOrder:member};
     try { sessionStorage.setItem('completedOrder',JSON.stringify(order)); } catch { busy=false;update();$('#error').textContent='주문 저장에 실패했습니다.';return; }
-    try { Gift.recordOrder(order); } catch (e) { console.warn('회원 주문 기록 실패',e); }
+    try { Gift.commit(order,selected); } catch(e){sessionStorage.removeItem('completedOrder');busy=false;update();$('#error').textContent=e.message;return;}
     $('#processing').showModal();
     await wait(1200);
     $('#spinner').hidden=true;$('#success').hidden=false;$('#status').textContent='모의 결제 완료';$('#status_desc').textContent='완료 화면으로 이동합니다.';
     await wait(800);
-    sessionStorage.removeItem('paymentCart');sessionStorage.removeItem('orderData');sessionStorage.removeItem('checkoutDraft');
+    Cart.complete(items);sessionStorage.removeItem('paymentCart');sessionStorage.removeItem('orderData');sessionStorage.removeItem('checkoutDraft');
     location.href='../payment_finish/payment_finish.html';
 };
-renderItems();update();if(window.lucide)lucide.createIcons();
+addEventListener('pageshow',e=>{if(e.persisted&&!busy){sessionStorage.removeItem('checkoutDraft');update();}});
+renderItems();if(member&&!draft&&items.length)$('input[name="method"][value="입덕 PAY"]').checked=true;update();if(window.lucide)lucide.createIcons();
 </script>
 </body>
 </html>
